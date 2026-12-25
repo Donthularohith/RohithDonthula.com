@@ -36,7 +36,7 @@
 <header class="top"><div class="wrap">
   <a class="brand" href="#main">Rohith Donthula</a>
   <nav aria-label="Main">
-    <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+    <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
   </nav>
   <button class="theme" id="theme" type="button" hidden>
     <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
@@ -75,6 +75,7 @@
       <li>Added fix and re-scan checks, plus a read-only MCP server for AI agents</li>
     </ul>
     <ol class="flow" aria-label="How kaveo works"><li>Read-only AWS role</li><li>44 AWS collectors</li><li class="key">Append-only evidence ledger</li><li>93 AWS detectors</li><li>Attack paths</li><li>Cited AI explanation</li></ol>
+    <details class="deep"><summary>More about how kaveo works</summary><dl><div><dt>Finding attack paths</dt><dd>It follows up to eight steps from anything exposed to the internet to targets such as databases and admin roles. Permission steps are checked with AWS’s own policy simulator.</dd></div><div><dt>Deciding what to fix first</dt><dd>It ranks the points that many paths pass through, so one fix can close several paths at once.</dd></div><div><dt>Where the AI stops</dt><dd>AI is off by default. It can explain and prioritize findings, but it cannot create one.</dd></div><div><dt>What it connects to</dt><dd>Findings map to ten compliance frameworks. It imports GuardDuty, Inspector and Security Hub results, and exports CSV, JSON and OCSF.</dd></div></dl></details>
   </article>
 
   <article class="project">
@@ -90,6 +91,7 @@
       <li>Maps findings to PCI DSS, HIPAA, NIS2 and DORA</li>
     </ul>
     <ol class="flow" aria-label="How Vectasec works"><li>Brokers, gateways, meshes, MCP</li><li>Collector inside the network</li><li class="key">Redaction gate</li><li>448 detectors</li><li>Findings with evidence</li></ol>
+    <details class="deep"><summary>More about how Vectasec works</summary><dl><div><dt>Seeing who has access</dt><dd>It lists service accounts, broker users and OAuth clients, with the permissions each one holds.</dd></div><div><dt>Being honest about gaps</dt><dd>A check it cannot complete is reported as not assessable, never as a pass.</dd></div><div><dt>Keeping secrets local</dt><dd>The collector only connects outward. Credentials and raw configuration stay inside the network.</dd></div><div><dt>Where it is today</dt><dd>The collector is an early release, and the Azure and GCP connectors are in preview.</dd></div></dl></details>
   </article>
 
   <article class="project">
@@ -105,6 +107,7 @@
       <li>Quarantines a tool if its description or schema changes unexpectedly</li>
     </ul>
     <ol class="flow" aria-label="How Aegis works"><li>Agent calls a tool</li><li>Identity and role</li><li class="key">Allow, deny or ask a human</li><li>Threat screening</li><li>Response redaction</li><li>Hash-chained audit log</li></ol>
+    <details class="deep"><summary>More about how Aegis works</summary><dl><div><dt>Human approval</dt><dd>One approval lets through one identical call, then expires. Nobody can approve their own request.</dd></div><div><dt>Stopping an agent quickly</dt><dd>A kill switch reaches the other running copies of the gateway within two seconds by default.</dd></div><div><dt>Proving the log is intact</dt><dd>Each entry is chained to the one before it. A check reports the first broken entry.</dd></div><div><dt>Known limits</dt><dd>It covers tool calls only. Pattern matching lowers the risk of prompt injection but cannot remove it.</dd></div></dl></details>
   </article>
 
   <div class="earlier"><h3>Research and coursework</h3>
@@ -151,6 +154,16 @@ count by client &gt; 10 in 1m</pre></div>
   <p class="note">Rules are simplified for reading. None come from an employer or client environment.</p>
 </div></section>
 
+<section id="about"><div class="wrap about">
+  <p class="motto">Attack what you build. Build what survives the attack.</p>
+  <div>
+    <h2>Why I work both sides</h2>
+    <p>I started in offense. Three years at Capgemini testing banking platforms taught me that a penetration test is not a list of vulnerabilities. It is a demonstrated path to impact.</p>
+    <p>At Cerner I moved to purple team work, emulating a technique and hardening its detection in the same sprint. At SecVal I now see what defenders see every day, and that makes my offensive work sharper.</p>
+    <p>My focus is moving to AI security, in both directions. That means using AI in triage only when it cites its sources, and testing AI systems themselves for prompt injection, data leaks and unsafe tool use, with the OWASP LLM Top 10 and MITRE ATLAS as guides.</p>
+  </div>
+</div></section>
+
 <section id="experience"><div class="wrap">
   <h2>Experience</h2>
   <article class="job"><div><h3>Security Operations Center Analyst</h3><p class="where">Security Validation (SecVal MSSP)</p><p class="when">New Jersey<br>April 2026 to present</p></div>
@@ -158,30 +171,31 @@ count by client &gt; 10 in 1m</pre></div>
       <li>Investigate and contain threats across client environments with Stellar Cyber Open XDR and CrowdStrike Falcon</li>
       <li>Run controlled credential-dumping, lateral-movement and persistence tests, then tune the rules that miss</li>
       <li>Reconstructed a credential-theft intrusion from endpoint and XDR telemetry, and fed the findings into detection work</li>
-      <li>Support PCI DSS monitoring and give clients clear remediation steps</li></ul></div></article>
+      <li>Support PCI DSS monitoring and give clients clear remediation steps</li></ul>
+    <details class="deep"><summary>More from this role</summary><ul class="did"><li>Map indicators and attacker behavior to MITRE ATT&amp;CK during investigations</li><li>Assess client vulnerabilities and explain which to fix first</li><li>Tune SIEM rules to cut false positives and keep real alerts visible</li></ul></details></div></article>
   <article class="job"><div><h3>Cyber Security Analyst, Purple Team</h3><p class="where">Cerner Healthcare</p><p class="when">United States<br>June 2025 to March 2026</p></div>
     <div><p class="lead">Cut mean time to detect by about 30% across health record systems.</p><ul class="did">
       <li>Emulated attacker techniques and hardened the matching detections in the same sprint, under HIPAA</li>
       <li>Centralized logs from clinical apps, cloud platforms and identity systems</li>
       <li>Ran vulnerability management in Tenable.io, ranked by severity and clinical risk</li>
-      <li>Tuned email security and data loss prevention to stop phishing and protect patient data</li></ul></div></article>
+      <li>Tuned email security and data loss prevention to stop phishing and protect patient data</li></ul>
+    <details class="deep"><summary>More from this role</summary><ul class="did"><li>Built automated detections for threats specific to healthcare</li><li>Improved response playbooks with clinical and IT teams, without disrupting patient care</li><li>Worked with Splunk, Sigma, CrowdStrike, Proofpoint and Forcepoint DLP</li></ul></details></div></article>
   <article class="job"><div><h3>Cyber Security Engineer</h3><p class="where">Capgemini</p><p class="when">India<br>June 2021 to July 2024</p></div>
     <div><p class="lead">Tested banking platforms by proving impact, not forwarding scanner output.</p><ul class="did">
       <li>Tested networks, web apps and APIs with Burp Suite and Metasploit, confirming each finding by hand; cut high-risk exposures 18%</li>
       <li>Demonstrated a path from a low-privilege AWS identity to admin, and reduced privilege-escalation risk 35%</li>
       <li>Attacked Palo Alto firewall policy to find where it leaked; unauthorized access attempts fell 45%</li>
       <li>Segmented SWIFT and payment networks, and passed PCI DSS and GDPR audits with no major findings</li>
-      <li>Sped up forensic turnaround about 75% with EnCase and FTK</li></ul></div></article>
+      <li>Sped up forensic turnaround about 75% with EnCase and FTK</li></ul>
+    <details class="deep"><summary>More from this role</summary><ul class="did"><li>Ran joint red and blue exercises that improved incident response time 28%</li><li>Connected SIEM to transaction and ATM logs, with rules to catch fraud and insider misuse</li><li>Designed encryption, tokenization and access controls for payment data</li><li>Rolled out data loss prevention across cloud and endpoints, with automated compliance reports</li></ul></details></div></article>
 </div></section>
 
-<section id="tools"><div class="wrap">
-  <h2>Tools I work with</h2>
-  <dl class="kit">
-    <div style="--c:var(--red)"><dt>Attack</dt><dd>Burp Suite, Metasploit, Nmap, BloodHound, Impacket, Responder, Cobalt Strike, Atomic Red Team, Caldera, OWASP Top 10 and API Top 10</dd></div>
-    <div style="--c:var(--purple)"><dt>Cloud, AI and code</dt><dd>AWS IAM analysis, Prowler, Pacu, ScoutSuite, Model Context Protocol, OWASP LLM Top 10, MITRE ATLAS, Python, PowerShell, Bash</dd></div>
-    <div style="--c:var(--blue)"><dt>Detect and respond</dt><dd>Splunk, Sigma, ELK, QRadar, CrowdStrike Falcon, Stellar Cyber, Cortex XSOAR, Snort, Suricata, EnCase, FTK, Volatility</dd></div>
-  </dl>
-  <p class="note">Also: Okta, SailPoint, CyberArk, Proofpoint, Forcepoint DLP, Tenable and Nessus. Compliance work under HIPAA, PCI DSS, GDPR, SOC 2, NIST and CIS.</p>
+<section id="skills"><div class="wrap">
+  <h2>What I can cover</h2>
+  <p class="intro">Skills and the tools I use for them, from finding a way in to shutting it down.</p>
+  <div class="lanes" role="group" aria-label="Filter skills"><button type="button" data-lane="" aria-pressed="true">All</button><button type="button" data-lane="r" aria-pressed="false">Attack</button><button type="button" data-lane="b" aria-pressed="false">Defend</button><button type="button" data-lane="p" aria-pressed="false">Both</button></div>
+  <div class="matrix"><div><h3>Find</h3><ul><li data-lane="r"><b>Network scanning</b><span>Nmap, Masscan</span><em>Attack</em></li><li data-lane="r"><b>Vulnerability discovery</b><span>Nessus, Tenable.io, OpenVAS</span><em>Attack</em></li><li data-lane="r"><b>Open source intelligence</b><span>Maltego, theHarvester</span><em>Attack</em></li></ul></div><div><h3>Get in</h3><ul><li data-lane="r"><b>Web and API testing</b><span>Burp Suite, OWASP Top 10 and API Top 10</span><em>Attack</em></li><li data-lane="r"><b>Active Directory attacks</b><span>BloodHound, Impacket, Responder</span><em>Attack</em></li><li data-lane="p"><b>Phishing simulation</b><span>GoPhish, Proofpoint</span><em>Both</em></li></ul></div><div><h3>Emulate</h3><ul><li data-lane="r"><b>Command and control</b><span>Cobalt Strike, Metasploit</span><em>Attack</em></li><li data-lane="p"><b>Technique tests</b><span>Atomic Red Team, MITRE ATT&amp;CK</span><em>Both</em></li><li data-lane="p"><b>Automated campaigns</b><span>Caldera</span><em>Both</em></li></ul></div><div><h3>Detect</h3><ul><li data-lane="b"><b>SIEM engineering</b><span>Splunk, ELK, QRadar, Sigma</span><em>Defend</em></li><li data-lane="b"><b>Endpoint detection</b><span>CrowdStrike Falcon</span><em>Defend</em></li><li data-lane="b"><b>Network detection</b><span>Stellar Cyber, Snort, Suricata</span><em>Defend</em></li></ul></div><div><h3>Respond</h3><ul><li data-lane="b"><b>Playbooks</b><span>NIST 800-61, Cortex XSOAR</span><em>Defend</em></li><li data-lane="b"><b>Forensics</b><span>EnCase, FTK, Volatility</span><em>Defend</em></li><li data-lane="b"><b>Containment</b><span>CrowdStrike Falcon</span><em>Defend</em></li></ul></div><div><h3>Cloud and AI</h3><ul><li data-lane="p"><b>AWS permissions</b><span>Pacu, Prowler, ScoutSuite</span><em>Both</em></li><li data-lane="p"><b>AI threat modeling</b><span>OWASP LLM Top 10, MITRE ATLAS</span><em>Both</em></li><li data-lane="p"><b>AI agent security</b><span>Model Context Protocol</span><em>Both</em></li></ul></div></div>
+  <p class="note">Also: Python, PowerShell, Bash, Okta, SailPoint, CyberArk, Forcepoint DLP and Palo Alto firewalls. Compliance work under HIPAA, PCI DSS, GDPR, SOC 2, NIST and CIS.</p>
 </div></section>
 
 <section id="credentials"><div class="wrap">
