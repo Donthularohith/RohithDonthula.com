@@ -51,6 +51,7 @@
     <p class="claim">I run the attack, then build the detection that catches it.</p>
     <p class="intro">Purple team and detection engineer in the New York City area. I have tested banking platforms, hardened detections for hospital record systems, and now defend hospitality networks. I also build security tools for cloud accounts, middleware and AI agents.</p>
     <div class="actions"><a class="btn solid" href="#projects">See projects</a><a class="btn" href="#contact">Get in touch</a></div>
+    <p class="quick">Open to new roles. Find me on <a href="https://www.linkedin.com/in/rohith-donthula" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/Donthularohith" target="_blank" rel="noopener">GitHub</a>.</p>
   </div>
   <figure class="print"><i class="r"></i><i class="b"></i>
     <picture><source srcset="assets/portrait.webp" type="image/webp"><img src="assets/portrait.jpg" width="1000" height="1250" alt="Rohith Donthula laughing in sunglasses and a winter jacket, on a snowy street" fetchpriority="high"></picture>
@@ -135,7 +136,7 @@ not source: baselined agents</pre></div>
   </div>
   <div class="ex" id="ex-iam" data-name="AWS privilege escalation"><i class="r"></i><i class="b"></i>
     <div><h3>The attack</h3><p>Start from a low-privilege identity that can edit a policy attached to it, and publish a version that grants admin.</p><pre>ATT&amp;CK T1098.003
-Tactic: privilege escalation</pre><p class="mine">I proved a path like this at Capgemini, and privilege-escalation risk fell 35%.</p></div>
+Tactic: privilege escalation</pre><p class="mine">I proved a path like this at Capgemini, then helped bring that risk down.</p></div>
     <div><h3>The gap to close</h3><p>An alert arrives after the fact. Take the permission away or cap it with a permissions boundary, then retry the path.</p></div>
     <div><h3>The detection</h3><p>Alert when a policy gets a new default version outside the deployment pipeline.</p><pre>source: cloudtrail
 event: CreatePolicyVersion
@@ -164,6 +165,19 @@ count by client &gt; 10 in 1m</pre></div>
   </div>
 </div></section>
 
+<section id="now"><div class="wrap">
+  <h2>What I’m working on now</h2>
+  <p class="intro">Four things in progress that I am researching and building outside work.</p>
+  <div class="now">
+    <div><h3>Research papers</h3>
+      <article><h4>Testing AI-based detection</h4><p>How detection systems built on AI hold up when an attacker targets the model itself, tested with purple team methods.</p></article>
+      <article><h4>Harvest now, decrypt later</h4><p>How AI could speed up the theft of encrypted data that future quantum computers may be able to unlock.</p></article></div>
+    <div><h3>Personal builds</h3>
+      <article><h4>Flipper Zero security key</h4><p>Turning a Flipper Zero into a physical key for signing in to accounts, using the FIDO2 standard.</p></article>
+      <article><h4>Home network dashboard</h4><p>One place to see traffic and set rules for each device. An AI agent suggests the change and acts only after I approve it.</p></article></div>
+  </div>
+</div></section>
+
 <section id="experience"><div class="wrap">
   <h2>Experience</h2>
   <article class="job"><div><h3>Security Operations Center Analyst</h3><p class="where">Security Validation (SecVal MSSP)</p><p class="when">New Jersey<br>April 2026 to present</p></div>
@@ -181,12 +195,12 @@ count by client &gt; 10 in 1m</pre></div>
       <li>Tuned email security and data loss prevention to stop phishing and protect patient data</li></ul>
     <details class="deep"><summary>More from this role</summary><ul class="did"><li>Built automated detections for threats specific to healthcare</li><li>Improved response playbooks with clinical and IT teams, without disrupting patient care</li><li>Worked with Splunk, Sigma, CrowdStrike, Proofpoint and Forcepoint DLP</li></ul></details></div></article>
   <article class="job"><div><h3>Cyber Security Engineer</h3><p class="where">Capgemini</p><p class="when">India<br>June 2021 to July 2024</p></div>
-    <div><p class="lead">Tested banking platforms by proving impact, not forwarding scanner output.</p><ul class="did">
-      <li>Tested networks, web apps and APIs with Burp Suite and Metasploit, confirming each finding by hand; cut high-risk exposures 18%</li>
-      <li>Demonstrated a path from a low-privilege AWS identity to admin, and reduced privilege-escalation risk 35%</li>
-      <li>Attacked Palo Alto firewall policy to find where it leaked; unauthorized access attempts fell 45%</li>
+    <div><p class="lead">Tested banking platforms by proving impact, not forwarding scanner output.</p><dl class="figs"><div><dt>fewer high-risk exposures</dt><dd>18%</dd></div><div><dt>lower privilege-escalation risk</dt><dd>35%</dd></div><div><dt>fewer unauthorized access attempts</dt><dd>45%</dd></div><div><dt>faster forensic turnaround</dt><dd>~75%</dd></div></dl><ul class="did">
+      <li>Tested networks, web apps and APIs with Burp Suite and Metasploit, confirming each finding by hand</li>
+      <li>Demonstrated a path from a low-privilege AWS identity to admin in a controlled attack</li>
+      <li>Attacked Palo Alto firewall policy to find where it leaked, then closed the gaps</li>
       <li>Segmented SWIFT and payment networks, and passed PCI DSS and GDPR audits with no major findings</li>
-      <li>Sped up forensic turnaround about 75% with EnCase and FTK</li></ul>
+      <li>Ran forensics with EnCase and FTK, and wrote reports ready for legal teams</li></ul>
     <details class="deep"><summary>More from this role</summary><ul class="did"><li>Ran joint red and blue exercises that improved incident response time 28%</li><li>Connected SIEM to transaction and ATM logs, with rules to catch fraud and insider misuse</li><li>Designed encryption, tokenization and access controls for payment data</li><li>Rolled out data loss prevention across cloud and endpoints, with automated compliance reports</li></ul></details></div></article>
 </div></section>
 
@@ -202,7 +216,7 @@ count by client &gt; 10 in 1m</pre></div>
   <h2>Credentials</h2>
   <div class="creds">
     <div><h3>Certifications</h3><ul>
-      <li>CompTIA PenTest+<span>2026</span></li><li>CompTIA CySA+<span>2024</span></li><li>CompTIA Security+<span>2024</span></li>
+      <li>OSCP<span>In progress</span></li><li>CompTIA PenTest+<span>2026</span></li><li>CompTIA CySA+<span>2024</span></li><li>CompTIA Security+<span>2024</span></li>
       <li><div>CompTIA stackable certifications<small>CNSP, CNVP and CSAP</small></div><span>2024 to 2026</span></li>
       <li>Google Cybersecurity Professional<span>2023</span></li></ul>
       <p><a href="https://www.credly.com/users/rohith-donthula" target="_blank" rel="noopener">Verify on Credly</a></p></div>
@@ -219,7 +233,9 @@ count by client &gt; 10 in 1m</pre></div>
   <picture><source srcset="assets/contact.webp" type="image/webp"><img src="assets/contact.jpg" width="880" height="1100" loading="lazy" alt="Rohith Donthula looking at the camera, with the sea behind him"></picture>
   <div><h2>Need someone who works both sides?</h2>
     <a class="mail" href="mailto:donthula.rohith22@gmail.com">donthula.rohith22@gmail.com</a>
-    <div class="actions"><button class="btn solid" id="copy" type="button" aria-live="polite" hidden>Copy email</button></div></div>
+    <div class="actions"><button class="btn solid" id="copy" type="button" aria-live="polite" hidden>Copy email</button></div>
+    <p class="start">Start an email about</p>
+    <div class="starters"><a href="mailto:donthula.rohith22@gmail.com?subject=Hiring%20for%20a%20role">A role</a><a href="mailto:donthula.rohith22@gmail.com?subject=Interview%20request">An interview</a><a href="mailto:donthula.rohith22@gmail.com?subject=Research%20or%20a%20project">Research or a project</a></div></div>
   <div><h3>Elsewhere</h3><ul>
     <li><a href="https://www.linkedin.com/in/rohith-donthula" target="_blank" rel="noopener">LinkedIn</a></li>
     <li><a href="https://github.com/Donthularohith" target="_blank" rel="noopener">GitHub</a></li>
@@ -227,6 +243,6 @@ count by client &gt; 10 in 1m</pre></div>
     <h3 style="margin-top:28px">Open to</h3><p>Penetration testing, purple team, detection engineering, cloud security, AI security and security operations roles</p></div>
 </div></div>
 </main>
-<footer><div class="wrap">© 2026 Rohith Donthula</div></footer>
+<footer><div class="wrap">© 2026 Rohith Donthula <a href="#main">Back to top</a></div></footer>
 </body>
 </html>
