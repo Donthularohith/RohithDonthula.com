@@ -47,7 +47,7 @@
 <main id="main">
 <section class="hero">
   <div class="track"><div class="poster">
-    <i class="r"></i><i class="b"></i>
+    <i class="r"></i><i class="b"></i><canvas aria-hidden="true"></canvas>
     <p class="say"><span>I run the attack,</span> <span>then build the detection that catches it.</span></p>
     <img src="assets/rohith.webp" width="1144" height="1620" alt="Rohith Donthula laughing, in sunglasses and a winter jacket" fetchpriority="high">
     <h1>Rohith <span>Donthula</span></h1>
@@ -77,6 +77,10 @@
       <div class="off"><h4>Finds the way in</h4><ul><li>Follows attack paths up to eight steps, from the internet to databases and admin roles</li><li>Tests whether each permission step would really work, using AWS’s own policy simulator</li><li>Marks the weak points that many paths pass through</li></ul></div>
       <div class="def"><h4>Proves it and fixes it</h4><ul><li>Designed the 44 AWS collectors and wrote the 93 AWS detectors, with no AI in the detection path</li><li>Built the evidence ledger, so each finding points to the API calls behind it</li><li>Made the AI cite its evidence; claims without a valid citation are dropped</li><li>Added fix and re-scan checks, plus a read-only MCP server for AI agents</li></ul></div>
     </div>
+    <div class="wrap"><figure class="flow">
+      <figcaption><h4>From cloud account to cited answer</h4><p>Collectors read each AWS account. Every result goes into an evidence ledger, detectors turn it into findings, and any AI claim without proof is dropped at the citation gate.</p><button class="btn small" type="button" data-zoom="flow-kaveo">Enlarge workflow</button></figcaption>
+      <div class="screen"><img src="assets/flow-kaveo.webp" width="1792" height="1345" loading="lazy" alt="kaveo workflow diagram. Collectors read each AWS account. Every result goes into an evidence ledger, detectors turn it into findings, and any AI claim without proof is dropped at the citation gate."></div>
+    </figure></div>
     <details class="deep wrap"><summary>More about how kaveo works</summary><dl><div><dt>Deciding what to fix first</dt><dd>It ranks the points that many paths pass through, so one fix can close several paths at once.</dd></div><div><dt>Where the AI stops</dt><dd>AI is off by default. It can explain and prioritize findings, but it cannot create one.</dd></div><div><dt>What it connects to</dt><dd>Findings map to ten compliance frameworks. It imports GuardDuty, Inspector and Security Hub results, and exports CSV, JSON and OCSF.</dd></div></dl></details>
   </article>
 
@@ -90,6 +94,10 @@
       <div class="off"><h4>Exposes the weak links</h4><ul><li>Links weak settings into attack paths, with a real resource behind each step</li><li>Lists the service accounts, broker users and OAuth clients an attacker could abuse, and what each can do</li><li>Covers systems that often get missed: Kafka, RabbitMQ, Kong, Istio, Linkerd and MCP servers</li></ul></div>
       <div class="def"><h4>Keeps secrets safe</h4><ul><li>Runs 448 checks through 39 read-only connectors</li><li>Never reads message contents, and never calls an MCP tool</li><li>Keeps credentials inside the customer’s network and redacts what leaves it</li><li>Maps findings to PCI DSS, HIPAA, NIS2 and DORA</li></ul></div>
     </div>
+    <div class="wrap"><figure class="flow">
+      <figcaption><h4>What leaves the network, and what never does</h4><p>A collector inside the network reads brokers, gateways, meshes and MCP servers. Findings go out. Credentials and raw configuration stay in.</p><button class="btn small" type="button" data-zoom="flow-vectasec">Enlarge workflow</button></figcaption>
+      <div class="screen"><img src="assets/flow-vectasec.webp" width="2240" height="1089" loading="lazy" alt="Vectasec workflow diagram. A collector inside the network reads brokers, gateways, meshes and MCP servers. Findings go out. Credentials and raw configuration stay in."></div>
+    </figure></div>
     <details class="deep wrap"><summary>More about how Vectasec works</summary><dl><div><dt>Being honest about gaps</dt><dd>A check it cannot complete is reported as not assessable, never as a pass.</dd></div><div><dt>How it stays inside</dt><dd>The collector only connects outward. Credentials and raw configuration never leave the network.</dd></div><div><dt>Where it is today</dt><dd>The collector is an early release, and the Azure and GCP connectors are in preview.</dd></div></dl></details>
   </article>
 
@@ -104,6 +112,10 @@
       <div class="off"><h4>Knows the tricks</h4><ul><li>Built around how agents get attacked: hidden instructions, leaked secrets and tampered tools</li><li>Screens each call with 43 prompt injection rules</li><li>Spots a tool whose description or schema has changed, and quarantines it</li></ul></div>
       <div class="def"><h4>Stops the bad call</h4><ul><li>Allows, denies or holds each tool call for human approval, by role and tool</li><li>Stops a single tool, agent or whole tenant with a kill switch</li><li>Redacts secrets and personal data in responses</li><li>Writes every decision to a tamper-evident log</li></ul></div>
     </div>
+    <div class="wrap"><figure class="flow">
+      <figcaption><h4>Every call passes four checks</h4><p>Each agent call goes through identity, policy, approval and threat screening before it reaches a tool. Every logged decision is chained into the audit log.</p><button class="btn small" type="button" data-zoom="flow-aegis">Enlarge workflow</button></figcaption>
+      <div class="screen"><img src="assets/flow-aegis.webp" width="2240" height="1089" loading="lazy" alt="Aegis workflow diagram. Each agent call goes through identity, policy, approval and threat screening before it reaches a tool. Every logged decision is chained into the audit log."></div>
+    </figure></div>
     <details class="deep wrap"><summary>More about how Aegis works</summary><dl><div><dt>Human approval</dt><dd>One approval lets through one identical call, then expires. Nobody can approve their own request.</dd></div><div><dt>Stopping an agent quickly</dt><dd>A kill switch reaches the other running copies of the gateway within two seconds by default.</dd></div><div><dt>Known limits</dt><dd>It covers tool calls only. Pattern matching lowers the risk of prompt injection but cannot remove it.</dd></div></dl></details>
   </article>
 
@@ -121,7 +133,7 @@
 <section id="method"><div class="wrap">
   <h2>Watch an attack get caught</h2>
   <p class="intro">Purple team work means running a real technique, checking whether anyone would have noticed, and closing the gap. Pick one of three I have worked on and watch it play out.</p>
-  <div class="bar"><div class="tabs" aria-label="Techniques"></div><button class="replay" type="button" hidden>Play again</button></div>
+  <div class="bar"><div class="tabs" aria-label="Techniques"></div><button class="replay" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Play again</button></div>
 
   <div class="ex" id="ex-lsass" data-name="Credential dumping" data-phase="3">
     <div class="scene" aria-hidden="true"><b class="n1">Test host</b><i class="l1"></i><b class="n2">LSASS memory<em>Alert</em></b><i class="l2"><u></u></i><b class="n3">Passwords</b></div>
@@ -186,6 +198,7 @@ count by client &gt; 10 in 1m</pre></li>
 
 <section id="experience"><div class="wrap">
   <h2>Experience</h2></div>
+<div class="reel"><div class="pin">
   <article class="job b">
     <header><div class="wrap"><p class="co">SecVal</p><div class="role"><h3>Security Operations Center Analyst</h3><p>Security Validation (SecVal MSSP). New Jersey, April 2026 to present</p></div><dl class="figs"><div><dt>clients monitored</dt><dd>110+</dd></div><div><dt>attack chains used to test detections</dt><dd>3</dd></div><div><dt>detection platforms run side by side</dt><dd>2</dd></div></dl></div></header>
     <div class="wrap body"><p class="sum">Defending hospitality networks, and testing whether the alarms work.</p><div><ul class="did">
@@ -193,7 +206,7 @@ count by client &gt; 10 in 1m</pre></li>
       <li>Run controlled credential-dumping, lateral-movement and persistence tests, then tune the rules that miss</li>
       <li>Reconstructed a credential-theft intrusion from endpoint and XDR telemetry, and fed the findings into detection work</li>
       <li>Support PCI DSS monitoring and give clients clear remediation steps</li></ul>
-    <details class="deep"><summary>More from this role</summary><ul class="did"><li>Map indicators and attacker behavior to MITRE ATT&amp;CK during investigations</li><li>Assess client vulnerabilities and explain which to fix first</li><li>Tune SIEM rules to cut false positives and keep real alerts visible</li></ul></details></div></div>
+    </div></div>
   </article>
   <article class="job p">
     <header><div class="wrap"><p class="co">Cerner</p><div class="role"><h3>Cyber Security Analyst, Purple Team</h3><p>Cerner Healthcare. United States, June 2025 to March 2026</p></div><dl class="figs"><div><dt>faster detection of threats</dt><dd>~30%</dd></div><div><dt>sprint from attack to hardened detection</dt><dd>1</dd></div><div><dt>log sources brought into one place</dt><dd>3</dd></div></dl></div></header>
@@ -202,7 +215,7 @@ count by client &gt; 10 in 1m</pre></li>
       <li>Centralized logs from clinical apps, cloud platforms and identity systems</li>
       <li>Ran vulnerability management in Tenable.io, ranked by severity and clinical risk</li>
       <li>Tuned email security and data loss prevention to stop phishing and protect patient data</li></ul>
-    <details class="deep"><summary>More from this role</summary><ul class="did"><li>Built automated detections for threats specific to healthcare</li><li>Improved response playbooks with clinical and IT teams, without disrupting patient care</li><li>Worked with Splunk, Sigma, CrowdStrike, Proofpoint and Forcepoint DLP</li></ul></details></div></div>
+    </div></div>
   </article>
   <article class="job r">
     <header><div class="wrap"><p class="co">Capgemini</p><div class="role"><h3>Cyber Security Engineer</h3><p>India, June 2021 to July 2024</p></div><dl class="figs"><div><dt>fewer high-risk exposures</dt><dd>18%</dd></div><div><dt>lower privilege-escalation risk</dt><dd>35%</dd></div><div><dt>fewer unauthorized access attempts</dt><dd>45%</dd></div><div><dt>faster forensic turnaround</dt><dd>~75%</dd></div></dl></div></header>
@@ -212,8 +225,11 @@ count by client &gt; 10 in 1m</pre></li>
       <li>Attacked Palo Alto firewall policy to find where it leaked, then closed the gaps</li>
       <li>Segmented SWIFT and payment networks, and passed PCI DSS and GDPR audits with no major findings</li>
       <li>Ran forensics with EnCase and FTK, and wrote reports ready for legal teams</li></ul>
-    <details class="deep"><summary>More from this role</summary><ul class="did"><li>Ran joint red and blue exercises that improved incident response time 28%</li><li>Connected SIEM to transaction and ATM logs, with rules to catch fraud and insider misuse</li><li>Designed encryption, tokenization and access controls for payment data</li><li>Rolled out data loss prevention across cloud and endpoints, with automated compliance reports</li></ul></details></div></div>
+    </div></div>
   </article>
+  <div class="pips" aria-hidden="true"><i></i><i></i><i></i></div>
+</div></div>
+<div class="wrap extras"><details class="deep"><summary>More from SecVal</summary><ul class="did"><li>Map indicators and attacker behavior to MITRE ATT&amp;CK during investigations</li><li>Assess client vulnerabilities and explain which to fix first</li><li>Tune SIEM rules to cut false positives and keep real alerts visible</li></ul></details><details class="deep"><summary>More from Cerner</summary><ul class="did"><li>Built automated detections for threats specific to healthcare</li><li>Improved response playbooks with clinical and IT teams, without disrupting patient care</li><li>Worked with Splunk, Sigma, CrowdStrike, Proofpoint and Forcepoint DLP</li></ul></details><details class="deep"><summary>More from Capgemini</summary><ul class="did"><li>Ran joint red and blue exercises that improved incident response time 28%</li><li>Connected SIEM to transaction and ATM logs, with rules to catch fraud and insider misuse</li><li>Designed encryption, tokenization and access controls for payment data</li><li>Rolled out data loss prevention across cloud and endpoints, with automated compliance reports</li></ul></details></div>
 </section>
 
 <section id="skills"><div class="wrap">
@@ -255,6 +271,7 @@ count by client &gt; 10 in 1m</pre></li>
     <h3 style="margin-top:28px">Open to</h3><p>Penetration testing, purple team, detection engineering, cloud security, AI security and security operations roles</p></div>
 </div></div>
 </main>
+<dialog id="zoom" aria-label="Workflow diagram"><button class="btn small" type="button">Close</button><div><img alt=""></div></dialog>
 <footer><div class="wrap">© 2026 Rohith Donthula <a href="#main">Back to top</a></div></footer>
 </body>
 </html>

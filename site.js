@@ -31,19 +31,25 @@ paint();
 const list = document.querySelector('.tabs');
 const panels = [...document.querySelectorAll('.ex')];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ICONS = [
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 9-9M16 7l3 3"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h5v-5h5v-5h5V6M14 6l4-4 4 4"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>'];
 let timers = [];
 function play(p) {
   timers.forEach(clearTimeout);
   if (calm) return;
   p.classList.add('playing');
   p.dataset.phase = 0;
+  tabs.forEach((t, i) => { t.classList.remove('run'); if (panels[i] === p) { void t.offsetWidth; t.classList.add('run'); } });
   timers = [[1, 350], [2, 3200], [3, 5600]].map(([n, ms]) => setTimeout(() => { p.dataset.phase = n; }, ms));
 }
 const tabs = panels.map((p, i) => {
   const b = document.createElement('button');
   b.type = 'button';
   b.id = 'tab-' + p.id;
-  b.textContent = p.dataset.name;
+  b.innerHTML = ICONS[i];
+  b.append(p.dataset.name);
   b.setAttribute('role', 'tab');
   b.setAttribute('aria-controls', p.id);
   b.onclick = () => select(i);
@@ -114,6 +120,36 @@ if (!calm) {
   addEventListener('scroll', merge, { passive: true });
   addEventListener('resize', merge);
   merge();
+
+  // A field of cells flickers over the plates, lights up around the pointer and ripples on a click
+  const cv = poster.querySelector('canvas'), g = cv.getContext('2d'), S = 38;
+  let cells = [], cols = 0, px = -999, py = -999, wave = null, live = true;
+  const fit = () => {
+    cv.width = poster.clientWidth; cv.height = poster.clientHeight;
+    cols = Math.ceil(cv.width / S);
+    cells = Array.from({ length: cols * Math.ceil(cv.height / S) }, () => ({ at: Math.random() * 6.3, v: .4 + Math.random() * 1.3, top: Math.random() < .22 ? .22 : .05 }));
+  };
+  const draw = t => {
+    if (!live) return;
+    g.clearRect(0, 0, cv.width, cv.height);
+    g.fillStyle = '#fff';
+    cells.forEach((c, i) => {
+      const x = i % cols * S, y = Math.floor(i / cols) * S, d = Math.hypot(x + S / 2 - px, y + S / 2 - py);
+      let a = c.top * Math.max(0, Math.sin(t / 1000 * c.v + c.at));
+      if (d < 170) a += (1 - d / 170) * .38;
+      if (wave) { const w = Math.abs(Math.hypot(x - wave.x, y - wave.y) - (t - wave.t) * .9); if (w < 50) a += (1 - w / 50) * .55 * Math.max(0, 1 - (t - wave.t) / 1500); }
+      if (a > .01) { g.globalAlpha = Math.min(a, .75); g.fillRect(x + 2, y + 2, S - 4, S - 4); }
+    });
+    requestAnimationFrame(draw);
+  };
+  const spot = e => { const b = poster.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  poster.addEventListener('pointermove', e => { [px, py] = spot(e); });
+  poster.addEventListener('pointerleave', () => { px = py = -999; });
+  poster.addEventListener('pointerdown', e => { const [x, y] = spot(e); wave = { x, y, t: performance.now() }; });
+  fit();
+  addEventListener('resize', fit);
+  new IntersectionObserver(es => { const was = live; live = es[0].isIntersecting; if (live && !was) requestAnimationFrame(draw); }).observe(poster);
+  requestAnimationFrame(draw);
 }
 
 // Diagrams only move while they are on screen
@@ -124,3 +160,63 @@ document.querySelectorAll('.project figure').forEach(f => watch.observe(f));
 const venn = document.querySelector('.venn');
 venn.classList.add('apart');
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { venn.classList.remove('apart'); o.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' }).observe(venn);
+
+// Workflow pictures open in a larger view
+const zoom = document.querySelector('#zoom');
+document.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => {
+  const from = b.closest('.flow').querySelector('img'), to = zoom.querySelector('img');
+  to.src = from.src; to.alt = from.alt;
+  zoom.showModal();
+});
+zoom.querySelector('button').onclick = () => zoom.close();
+zoom.onclick = e => { if (e.target === zoom) zoom.close(); };
+
+if (!calm) {
+  // Lists and cards arrive one after another the first time they are seen
+  const arrive = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); arrive.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.tri .off li,.tri .def li,.tri .mid>*,.steps li,.tiles li,.now article,.earlier details,.creds li,.about p,.motto span').forEach(el => {
+    el.classList.add('rise');
+    el.style.setProperty('--i', [...el.parentElement.children].indexOf(el) % 6);
+    arrive.observe(el);
+  });
+
+  // Numbers count up when their job comes into view
+  const count = job => job.querySelectorAll('dd').forEach(d => {
+    if (d.dataset.done) return;
+    d.dataset.done = 1;
+    const full = d.textContent, [, a, n, z] = full.match(/^(\D*)(\d+)(.*)$/), t0 = performance.now();
+    const tick = t => {
+      const k = Math.min(1, (t - t0) / 1100);
+      d.textContent = k < 1 ? a + Math.round(n * (1 - (1 - k) ** 3)) + z : full;
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  const reel = document.querySelector('.reel'), jobs = [...reel.querySelectorAll('.job')], pips = [...reel.querySelectorAll('.pips i')];
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !reel.classList.contains('on')) count(e.target); }), { threshold: .3 });
+  jobs.forEach(x => seen.observe(x));
+
+  const flows = [...document.querySelectorAll('.flow')], bar = document.querySelector('.top');
+  const size = () => { reel.classList.toggle('on', innerWidth >= 1000 && innerHeight >= 700); move(); };
+  const move = () => {
+    bar.style.setProperty('--read', (scrollY / (document.documentElement.scrollHeight - innerHeight)).toFixed(4));
+    flows.forEach(f => {
+      const b = f.getBoundingClientRect();
+      if (b.top < innerHeight && b.bottom > 0) f.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight - b.top) / (innerHeight * .75))).toFixed(3));
+    });
+    if (!reel.classList.contains('on')) return;
+    const top = reel.getBoundingClientRect().top, t = Math.max(0, -top) / innerHeight;
+    let at = 0;
+    jobs.forEach((x, i) => {
+      if (!i) return;
+      const k = Math.min(1, Math.max(0, (t - (i - 1) * 1.05 - .45) / .6));
+      x.style.setProperty('--c', (k * 145).toFixed(1) + '%');
+      if (k > .45) at = i;
+    });
+    if (top < innerHeight * .5) count(jobs[at]);
+    pips.forEach((x, i) => x.classList.toggle('at', i === at));
+  };
+  addEventListener('scroll', move, { passive: true });
+  addEventListener('resize', size);
+  size();
+}
