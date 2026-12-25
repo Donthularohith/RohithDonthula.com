@@ -246,7 +246,7 @@ if (!calm) {
   jobs.forEach(x => seen.observe(x));
 
   const flows = [...document.querySelectorAll('.flow')], titles = [...document.querySelectorAll('.project h3')], mottos = [...document.querySelectorAll('.motto em')], bar = document.querySelector('.top');
-  const size = () => { reel.classList.toggle('on', innerWidth >= 1000 && innerHeight >= 700); move(); };
+  const size = () => { reel.classList.toggle('on', innerWidth >= 1000 && innerHeight >= 720); move(); };
   const move = () => {
     bar.style.setProperty('--read', (scrollY / (document.documentElement.scrollHeight - innerHeight)).toFixed(4));
     flows.forEach(f => {
