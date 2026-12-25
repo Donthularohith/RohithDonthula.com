@@ -75,3 +75,12 @@ const seen = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
 }), { rootMargin: '-45% 0px -54% 0px' });
 document.querySelectorAll('main [id]').forEach(s => links.some(l => l.hash === '#' + s.id) && seen.observe(s));
+
+// The two hero plates follow the pointer, so the purple overlap moves
+const poster = document.querySelector('.poster');
+if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)
+  poster.addEventListener('pointermove', e => poster.style.setProperty('--m', (e.clientX / innerWidth * 2 - 1).toFixed(3)));
+
+// Diagrams only move while they are on screen
+const watch = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('seen', e.isIntersecting)));
+document.querySelectorAll('.project figure').forEach(f => watch.observe(f));
