@@ -253,9 +253,9 @@ if (!calm) {
       const b = f.getBoundingClientRect();
       if (b.top < innerHeight && b.bottom > 0) f.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight - b.top) / (innerHeight * .75))).toFixed(3));
     });
-    // Project names widen, and the motto slides in from both sides, as they rise up the screen
+    // Project names grow from thin to bold, and the motto slides in from both sides, as they rise up the screen
     const rise = (el, span) => Math.min(1, Math.max(0, (innerHeight - el.getBoundingClientRect().top) / (innerHeight * span)));
-    titles.forEach(t => t.style.setProperty('--w', (62 + rise(t.parentElement, .6) * 63).toFixed(1)));
+    titles.forEach(t => t.style.setProperty('--w', Math.round(200 + rise(t.parentElement, .6) * 700)));
     mottos.forEach((m, i) => m.style.setProperty('--x', ((1 - rise(m.parentElement, .7)) * (i ? 45 : -45)).toFixed(2) + 'vw'));
     if (!reel.classList.contains('on')) return;
     const top = reel.getBoundingClientRect().top, t = Math.max(0, -top) / innerHeight;
