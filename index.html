@@ -81,6 +81,7 @@
     </div>
     <div class="wrap"><figure class="flow">
       <figcaption><h4>From cloud account to cited answer</h4><p>Collectors read each AWS account. Every result goes into an evidence ledger, detectors turn it into findings, and any AI claim without proof is dropped at the citation gate.</p><button class="btn small" type="button" data-zoom="flow-kaveo">Enlarge workflow</button></figcaption>
+      <ol class="path"><li class="r"><b>AWS accounts</b><span>44 collectors read each account and change nothing</span></li><li><b>Evidence ledger</b><span>Every result is stored with a fingerprint of the call behind it</span></li><li class="b"><b>93 detectors</b><span>The same evidence always gives the same findings</span></li><li class="gate"><b>Citation gate</b><span>AI claims without valid proof are dropped here</span></li><li class="p"><b>Cited answer</b><span>What is left is stored with its sources</span></li></ol>
       <div class="screen"><img src="assets/flow-kaveo.webp" width="1792" height="1345" loading="lazy" alt="kaveo workflow diagram. Collectors read each AWS account. Every result goes into an evidence ledger, detectors turn it into findings, and any AI claim without proof is dropped at the citation gate."></div>
     </figure></div>
     <details class="deep wrap"><summary>More about how kaveo works</summary><dl><div><dt>Deciding what to fix first</dt><dd>It ranks the points that many paths pass through, so one fix can close several paths at once.</dd></div><div><dt>Where the AI stops</dt><dd>AI is off by default. It can explain and prioritize findings, but it cannot create one.</dd></div><div><dt>What it connects to</dt><dd>Findings map to ten compliance frameworks. It imports GuardDuty, Inspector and Security Hub results, and exports CSV, JSON and OCSF.</dd></div></dl></details>
@@ -98,6 +99,7 @@
     </div>
     <div class="wrap"><figure class="flow">
       <figcaption><h4>What leaves the network, and what never does</h4><p>A collector inside the network reads brokers, gateways, meshes and MCP servers. Findings go out. Credentials and raw configuration stay in.</p><button class="btn small" type="button" data-zoom="flow-vectasec">Enlarge workflow</button></figcaption>
+      <ol class="path"><li class="r"><b>Middleware</b><span>Brokers, gateways, meshes and MCP servers</span></li><li><b>Collector</b><span>Runs inside the network and never reads message contents</span></li><li class="gate"><b>Network edge</b><span>Credentials and raw configuration stop here</span></li><li class="b"><b>Findings leave</b><span>With resource details and redacted configuration</span></li><li class="p"><b>Engine and console</b><span>Findings are processed outside the network</span></li></ol>
       <div class="screen"><img src="assets/flow-vectasec.webp" width="2240" height="1089" loading="lazy" alt="Vectasec workflow diagram. A collector inside the network reads brokers, gateways, meshes and MCP servers. Findings go out. Credentials and raw configuration stay in."></div>
     </figure></div>
     <details class="deep wrap"><summary>More about how Vectasec works</summary><dl><div><dt>Being honest about gaps</dt><dd>A check it cannot complete is reported as not assessable, never as a pass.</dd></div><div><dt>How it stays inside</dt><dd>The collector only connects outward. Credentials and raw configuration never leave the network.</dd></div><div><dt>Where it is today</dt><dd>The collector is an early release, and the Azure and GCP connectors are in preview.</dd></div></dl></details>
@@ -116,6 +118,7 @@
     </div>
     <div class="wrap"><figure class="flow">
       <figcaption><h4>Every call passes four checks</h4><p>Each agent call goes through identity, policy, approval and threat screening before it reaches a tool. Every logged decision is chained into the audit log.</p><button class="btn small" type="button" data-zoom="flow-aegis">Enlarge workflow</button></figcaption>
+      <ol class="path"><li class="r"><b>An AI agent calls a tool</b><span>It has to pass four checks first</span></li><li class="gate"><b>Identity</b><span>No valid token, no entry</span></li><li class="gate"><b>Policy</b><span>Denied unless a rule allows it</span></li><li class="gate"><b>Approval</b><span>Held calls wait for a person</span></li><li class="gate"><b>Threat screening</b><span>Prompt injection patterns are blocked</span></li><li class="p"><b>The tool runs</b><span>Secrets are removed from the response</span></li></ol>
       <div class="screen"><img src="assets/flow-aegis.webp" width="2240" height="1089" loading="lazy" alt="Aegis workflow diagram. Each agent call goes through identity, policy, approval and threat screening before it reaches a tool. Every logged decision is chained into the audit log."></div>
     </figure></div>
     <details class="deep wrap"><summary>More about how Aegis works</summary><dl><div><dt>Human approval</dt><dd>One approval lets through one identical call, then expires. Nobody can approve their own request.</dd></div><div><dt>Stopping an agent quickly</dt><dd>A kill switch reaches the other running copies of the gateway within two seconds by default.</dd></div><div><dt>Known limits</dt><dd>It covers tool calls only. Pattern matching lowers the risk of prompt injection but cannot remove it.</dd></div></dl></details>
@@ -268,8 +271,7 @@ count by client &gt; 10 in 1m</pre></li>
     <div class="starters"><a href="mailto:donthula.rohith22@gmail.com?subject=Hiring%20for%20a%20role">A role</a><a href="mailto:donthula.rohith22@gmail.com?subject=Interview%20request">An interview</a><a href="mailto:donthula.rohith22@gmail.com?subject=Research%20or%20a%20project">Research or a project</a></div></div>
   <div><h3>Elsewhere</h3><ul>
     <li><a href="https://www.linkedin.com/in/rohith-donthula" target="_blank" rel="noopener">LinkedIn</a></li>
-    <li><a href="https://github.com/Donthularohith" target="_blank" rel="noopener">GitHub</a></li>
-    <li><a href="tel:+15513259945">(551) 325-9945</a></li></ul>
+    <li><a href="https://github.com/Donthularohith" target="_blank" rel="noopener">GitHub</a></li></ul>
     <h3 style="margin-top:28px">Open to</h3><p>Penetration testing, purple team, detection engineering, cloud security, AI security and security operations roles</p></div>
 </div></div>
 </main>

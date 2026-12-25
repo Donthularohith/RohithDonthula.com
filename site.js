@@ -176,6 +176,29 @@ const venn = document.querySelector('.venn');
 venn.classList.add('apart');
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { venn.classList.remove('apart'); o.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' }).observe(venn);
 
+// On phones, long lists show their first items and a button for the rest. Wider screens show everything
+const fold = (box, items, keep, label, place = box) => {
+  const rest = [...items].slice(keep);
+  if (!label && rest.length < 2) return;
+  const b = document.createElement('button'), more = label || `Show ${rest.length} more`, less = label ? 'Hide the steps' : 'Show less';
+  rest.forEach(el => el.classList.add('xtra'));
+  box.classList.add('fold');
+  b.type = 'button'; b.className = 'unfold'; b.textContent = more;
+  b.setAttribute('aria-expanded', 'false');
+  b.onclick = () => {
+    const open = box.classList.toggle('open');
+    b.textContent = open ? less : more;
+    b.setAttribute('aria-expanded', open);
+    if (!open && box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: 'start' });
+  };
+  place.append(b);
+};
+document.querySelectorAll('.tri .off,.tri .def').forEach(x => fold(x, x.querySelectorAll('li'), 1));
+document.querySelectorAll('.job .body>div').forEach(x => fold(x, x.querySelectorAll('li'), 2));
+document.querySelectorAll('.earlier').forEach(x => fold(x, x.querySelectorAll('details'), 2));
+document.querySelectorAll('.venn>div').forEach(x => fold(x, x.querySelectorAll('li'), 3));
+document.querySelectorAll('.flow').forEach(x => fold(x, [x.querySelector('.path')], 0, 'See the steps', x.querySelector('figcaption')));
+
 // Workflow pictures open in a larger view
 const zoom = document.querySelector('#zoom');
 document.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => {

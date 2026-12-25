@@ -377,6 +377,26 @@ footer{padding-block:28px;color:var(--soft);font-size:var(--small)}
   [data-phase="3"] .l2::before{transform:scaleY(.4)}
   .scene u{width:132px;height:20px;margin-left:-66px;transform:translateY(-50%) scaleX(0)}
 }
+/* phones: long lists start short, and workflows read as steps instead of a small picture */
+.path,.unfold{display:none}
+@media screen and (max-width:760px){
+  .fold:not(.open) .xtra{display:none}
+  .unfold{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:6px;padding:0;border:0;background:none;color:inherit;font:700 var(--text)/1.2 var(--body);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em;cursor:pointer}
+  .unfold::after{content:"+";font-size:1.5rem;font-weight:400;line-height:1}
+  .unfold[aria-expanded=true]::after{content:"\2212"}
+  .flow figcaption .unfold{display:flex;margin:14px 0 0}
+  .job .unfold,.earlier .unfold,.flow .unfold{color:var(--accent)}
+  .flow .screen{display:none}
+  .path{display:grid;list-style:none;margin:0;padding:0}
+  .path li{--c:var(--soft);position:relative;display:grid;gap:3px;padding:0 0 26px 44px}
+  .path li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--c)}
+  .path li:not(:last-child)::after{content:"";position:absolute;left:9px;top:30px;bottom:4px;width:4px;background:var(--line)}
+  .path .r{--c:var(--red)}.path .b{--c:var(--blue)}.path .p{--c:var(--fill)}
+  .path .gate{--c:var(--ink)}
+  .path .gate::before{left:-3px;top:8px;width:28px;height:9px;border-radius:0}
+  .path b{font-size:var(--sub);line-height:1.25}
+  .path span{color:var(--soft)}
+}
 @media (max-width:380px){
   .top nav a{font-size:.88rem;padding-inline:4px}
   .top nav a[href="#credentials"]{display:none}
