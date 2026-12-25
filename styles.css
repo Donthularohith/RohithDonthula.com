@@ -23,7 +23,7 @@ a:hover{text-decoration-thickness:3px}
 .skip:focus{left:8px}
 h2{font-weight:880;font-stretch:122%;font-size:clamp(2.3rem,6.4vw,5.4rem);line-height:.98;letter-spacing:-.045em;max-width:16ch;text-wrap:balance}
 h3{font-weight:750;font-stretch:108%;line-height:1.15;letter-spacing:-.012em}
-.intro{color:var(--soft);max-width:62ch;margin-top:18px}
+.intro{text-wrap:pretty;color:var(--soft);max-width:62ch;margin-top:18px}
 section{padding-top:var(--section)}
 
 /* header */
@@ -91,8 +91,7 @@ h1{position:absolute;inset:auto 0 0;text-align:center;white-space:nowrap;font-we
 .tri .mid{padding:0 clamp(20px,2.6vw,40px) 56px;color:#fff}
 .project .mid{grid-area:2/2}.project .off{grid-area:2/1}.project .def{grid-area:2/3}
 .project h3{grid-column:1/-1;text-align:center;color:#fff;font-size:clamp(3.4rem,14vw,13rem);font-weight:900;font-stretch:125%;letter-spacing:-.055em;line-height:.9;padding:.22em 0 .3em}
-.tri h4{margin:0}
-.tri h4,.skills h3{font-size:clamp(1.7rem,2.9vw,2.6rem);font-weight:880;font-stretch:120%;letter-spacing:-.035em;line-height:1}
+.tri h4{margin:0;text-wrap:balance;font-size:clamp(1.7rem,2.9vw,2.6rem);font-weight:880;font-stretch:120%;letter-spacing:-.035em;line-height:1}
 .tri ul{margin-top:20px}
 .tri li{border-top:2px solid;padding:14px 0 16px;line-height:1.45;font-weight:500}
 .kind{font-weight:750;font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.25;margin-bottom:12px}
@@ -102,12 +101,37 @@ h1{position:absolute;inset:auto 0 0;text-align:center;white-space:nowrap;font-we
 .project figure{margin:26px 0 22px}
 .project svg{width:100%;display:block;height:auto}
 .project>.deep{margin-top:14px}
-.skills{margin-top:48px;grid-template-rows:auto auto repeat(6,auto)}
-.skills>div{display:grid;grid-row:span 8;grid-template-rows:subgrid}
-.skills.tri>div{padding-top:48px}
-.skills>div>p{font-size:1.13rem;font-weight:600;margin-top:10px}
-.skills ul{display:grid;grid-row:span 6;grid-template-rows:subgrid;margin-top:24px}
-.skills b{display:block;font-size:1.2rem;font-weight:750;font-stretch:106%;line-height:1.25;margin-bottom:3px}
+/* skills: two circles, and the overlap is purple team */
+.venn{--r:max(700px,48.6vw);position:relative;isolation:isolate;overflow:hidden;margin-top:44px;color:var(--print);display:grid;grid-template-columns:minmax(0,1fr) 420px minmax(0,1fr)}
+.venn i{position:absolute;top:50%;width:calc(2*var(--r));aspect-ratio:1;margin-top:calc(-1*var(--r));border-radius:50%;mix-blend-mode:multiply}
+.venn .r{background:var(--red);right:calc(50% - 210px)}
+.venn .b{background:var(--blue);left:calc(50% - 210px)}
+.venn>div{position:relative;z-index:1;padding-block:72px}
+.venn .off{padding-right:20px;padding-left:max(var(--gap),calc(50vw - var(--wrap)/2))}
+.venn .def{padding-inline:clamp(28px,4vw,64px) max(var(--gap),calc(50vw - var(--wrap)/2))}
+.venn .mid{color:#fff;text-align:center;padding-inline:64px}
+.venn h3{font-size:clamp(2.1rem,3.9vw,3.6rem);font-weight:900;font-stretch:122%;letter-spacing:-.05em;line-height:.95}
+.venn p{font-weight:600;font-size:1.13rem;margin-top:8px}
+.venn ul{display:grid;gap:22px;margin-top:32px}
+.venn li{line-height:1.4;min-height:3.9em}
+.venn b{display:block;font-size:1.35rem;font-weight:800;font-stretch:110%;letter-spacing:-.02em;line-height:1.15;margin-bottom:4px}
+@media (min-width:1001px) and (prefers-reduced-motion:no-preference){
+  .venn i{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+  .venn.apart .r{transform:translateX(-240px)}
+  .venn.apart .b{transform:translateX(240px)}
+  .venn>div{transition:opacity .5s .5s}
+  .venn.apart>div{opacity:0}
+}
+@media (max-width:1000px){
+  .venn{grid-template-columns:minmax(0,1fr)}
+  .venn i{display:none}
+  .venn>div{padding:44px var(--gap)!important;text-align:left!important}
+  .venn .off{background:var(--red);border-radius:0 0 50% 50%/0 0 44px 44px;padding-bottom:72px!important;z-index:3}
+  .venn .mid{background:var(--purple);margin-top:-44px;padding-block:84px 84px!important;z-index:2}
+  .venn .def{background:var(--blue);border-radius:50% 50% 0 0/44px 44px 0 0;margin-top:-44px;padding-top:72px!important;z-index:3}
+  .venn ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px 28px}
+  .venn li{min-height:0}
+}
 svg .ln path{fill:none;stroke:currentColor;stroke-width:3;opacity:.35}
 svg .run path{fill:none;stroke:var(--red);stroke-width:5;stroke-dasharray:14 22;stroke-linejoin:round}
 svg .dot{fill:currentColor}
@@ -226,12 +250,11 @@ footer{padding-block:28px;color:var(--soft);font-size:.95rem}
   .lead,.job,.creds,.contact .wrap{grid-template-columns:minmax(0,1fr)}
   .contact img{max-width:300px}
   .tri{grid-template-columns:minmax(0,1fr);background:var(--purple)}
-  .tri>div,.skills>div{grid-area:auto!important;padding:40px var(--gap) 36px!important;grid-template-rows:none}
+  .tri>div{grid-area:auto!important;padding:40px var(--gap) 36px!important;grid-template-rows:none}
   .project h3{padding:40px 0 18px}
   .project .mid{padding-top:0!important}
   .tri .off{background:var(--red)}.tri .def{background:var(--blue)}
   .project svg{max-width:460px}
-  .skills{grid-template-rows:none}.skills ul{grid-row:auto;grid-template-rows:none}
   .about,.now{grid-template-columns:minmax(0,1fr)}
   .about h2{grid-row:auto}
         summary{grid-template-columns:minmax(0,1fr) 24px}

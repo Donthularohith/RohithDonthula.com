@@ -77,3 +77,8 @@ if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').match
 // Diagrams only move while they are on screen
 const watch = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('seen', e.isIntersecting)));
 document.querySelectorAll('.project figure').forEach(f => watch.observe(f));
+
+// The skills circles start apart and slide together the first time they are seen
+const venn = document.querySelector('.venn');
+venn.classList.add('apart');
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { venn.classList.remove('apart'); o.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' }).observe(venn);
