@@ -1,0 +1,49 @@
+// Technique tabs. Without JavaScript every exercise is simply shown in full.
+const list = document.querySelector('.tabs');
+const panels = [...document.querySelectorAll('.ex')];
+const tabs = panels.map((p, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.id = 'tab-' + p.id;
+  b.textContent = p.dataset.name;
+  b.setAttribute('role', 'tab');
+  b.setAttribute('aria-controls', p.id);
+  b.onclick = () => select(i);
+  p.setAttribute('role', 'tabpanel');
+  p.setAttribute('aria-labelledby', b.id);
+  list.append(b);
+  return b;
+});
+function select(n, focus) {
+  tabs.forEach((t, i) => {
+    t.setAttribute('aria-selected', i === n);
+    t.tabIndex = i === n ? 0 : -1;
+    panels[i].hidden = i !== n;
+  });
+  if (focus) tabs[n].focus();
+}
+list.setAttribute('role', 'tablist');
+list.addEventListener('keydown', e => {
+  const n = tabs.indexOf(document.activeElement), last = tabs.length - 1;
+  const to = { ArrowRight: n === last ? 0 : n + 1, ArrowLeft: n ? n - 1 : last, Home: 0, End: last }[e.key];
+  if (to !== undefined) { e.preventDefault(); select(to, true); }
+});
+select(0);
+
+// Copy email
+const copy = document.querySelector('#copy');
+copy.hidden = !navigator.clipboard;
+copy.onclick = async () => {
+  try { await navigator.clipboard.writeText('donthula.rohith22@gmail.com'); copy.textContent = 'Email copied'; }
+  catch { copy.textContent = 'Select the address to copy it'; }
+  setTimeout(() => { copy.textContent = 'Copy email'; }, 2500);
+};
+
+// Mark the section being read in the nav
+const links = [...document.querySelectorAll('.top nav a')];
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  const a = links.find(l => l.hash === '#' + e.target.id);
+  if (!a) return;
+  if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+}), { rootMargin: '-45% 0px -54% 0px' });
+document.querySelectorAll('main [id]').forEach(s => links.some(l => l.hash === '#' + s.id) && seen.observe(s));
