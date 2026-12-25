@@ -1,3 +1,24 @@
+// Light and dark mode
+const root = document.documentElement, toggle = document.querySelector('#theme');
+const system = matchMedia('(prefers-color-scheme: dark)');
+function paint() {
+  const dark = root.dataset.theme === 'dark';
+  toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  toggle.setAttribute('aria-label', toggle.title);
+  document.querySelector('meta[name=theme-color]').content = dark ? '#151029' : '#f2f4fa';
+}
+toggle.onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  paint();
+};
+system.addEventListener('change', e => {
+  let saved; try { saved = localStorage.getItem('theme'); } catch {}
+  if (!saved) { root.dataset.theme = e.matches ? 'dark' : 'light'; paint(); }
+});
+toggle.hidden = false;
+paint();
+
 // Technique tabs. Without JavaScript every exercise is simply shown in full.
 const list = document.querySelector('.tabs');
 const panels = [...document.querySelectorAll('.ex')];
