@@ -253,7 +253,7 @@ if (!calm) {
   }
 
   // Numbers count up when their job comes into view
-  const count = job => job.querySelectorAll('dd').forEach(d => {
+  const count = job => job.querySelectorAll('dd:not(.word)').forEach(d => {
     if (d.dataset.done) return;
     d.dataset.done = 1;
     const full = d.textContent, [, a, n, z] = full.match(/^(\D*)(\d+)(.*)$/), t0 = performance.now();
