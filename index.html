@@ -61,73 +61,51 @@
 
 <section id="projects"><div class="wrap">
   <h2>Projects</h2>
-  <p class="intro">Three security products I have worked on, followed by research and coursework.</p>
+  <p class="intro">Three security products I have worked on. Red shows the offensive side, blue the defensive side, and purple where the two meet.</p>
 </div>
 <div class="stack">
 
-  <article class="project r"><div class="wrap">
-    <h3>kaveo</h3>
-    <div>
-      <p class="kind">Cloud security posture management</p>
-      <p class="desc">Finds misconfigurations and attack paths in cloud accounts, and backs every finding with stored evidence. It runs on the customer’s own servers with read-only access. AWS is the deep target; Azure, GCP, Kubernetes and GitHub support is early.</p>
-      <p class="links"><a href="https://zhask.io/products/kaveo/" target="_blank" rel="noopener">See kaveo’s product page</a></p>
-    </div>
-    <figure><svg viewBox="0 0 420 330" role="img" aria-label="Several attack paths from the internet pass through one weak point to reach an admin role and a database. Fixing that point cuts them all.">
+  <article class="project">
+    <div class="tri">
+      <h3>kaveo</h3>
+      <div class="mid"><p class="kind">Cloud security posture management</p><p>Finds misconfigurations and attack paths in cloud accounts, and backs every finding with stored evidence. It runs on the customer’s own servers with read-only access. AWS is the deep target; Azure, GCP, Kubernetes and GitHub support is early.</p><figure><svg viewBox="0 0 420 330" role="img" aria-label="Several attack paths from the internet pass through one weak point to reach an admin role and a database. Fixing that point cuts them all.">
 <g class="ln"><path d="M62 165 150 62 242 165"/><path d="M62 165 150 268 242 165"/><path d="M62 165H242"/><path d="M242 165 352 78"/><path d="M242 165 352 252"/></g>
 <g class="run"><path d="M62 165 150 62 242 165 352 78"/><path d="M62 165 150 268 242 165 352 252"/></g>
 <g class="dot"><circle cx="150" cy="62" r="13"/><circle cx="150" cy="165" r="13"/><circle cx="150" cy="268" r="13"/><circle cx="62" cy="165" r="22"/><rect x="330" y="56" width="44" height="44"/><rect x="330" y="230" width="44" height="44"/></g>
 <circle class="hot" cx="242" cy="165" r="34"/><path class="cut" d="m228 151 28 28m0-28-28 28"/>
-<g class="tx"><text x="44" y="214" text-anchor="middle">Internet</text><text x="254" y="233" text-anchor="middle">Fix here first</text><text x="352" y="42" text-anchor="middle">Admin role</text><text x="352" y="300" text-anchor="middle">Database</text></g></svg></figure>
-    <ul class="did">
-      <li>Designed the collectors (44 for AWS) that read identity, network, data and workload settings from AWS</li>
-      <li>Wrote the detectors (93 for AWS) as plain, auditable code, with no AI in the detection path</li>
-      <li>Built the evidence ledger, so each finding points to the API calls behind it</li>
-      <li>Made the AI layer cite its evidence; claims without a valid citation are dropped before storage</li>
-      <li>Added fix and re-scan checks, plus a read-only MCP server for AI agents</li>
-    </ul>
-    <details class="deep"><summary>More about how kaveo works</summary><dl><div><dt>Finding attack paths</dt><dd>It follows up to eight steps from anything exposed to the internet to targets such as databases and admin roles. Permission steps are checked with AWS’s own policy simulator.</dd></div><div><dt>Deciding what to fix first</dt><dd>It ranks the points that many paths pass through, so one fix can close several paths at once.</dd></div><div><dt>Where the AI stops</dt><dd>AI is off by default. It can explain and prioritize findings, but it cannot create one.</dd></div><div><dt>What it connects to</dt><dd>Findings map to ten compliance frameworks. It imports GuardDuty, Inspector and Security Hub results, and exports CSV, JSON and OCSF.</dd></div></dl></details>
-  </div></article>
-
-  <article class="project b"><div class="wrap">
-    <h3>Vectasec</h3>
-    <div>
-      <p class="kind">Middleware security</p>
-      <p class="desc">Checks the systems that sit between services: message brokers, API gateways, service meshes and MCP servers. These carry a company’s most sensitive traffic and rarely get a security review.</p>
-      <p class="links"><a href="https://zhask.io/products/vectasec/" target="_blank" rel="noopener">See Vectasec’s product page</a></p>
+<g class="tx"><text x="44" y="214" text-anchor="middle">Internet</text><text x="254" y="233" text-anchor="middle">Fix here first</text><text x="352" y="42" text-anchor="middle">Admin role</text><text x="352" y="300" text-anchor="middle">Database</text></g></svg></figure><p class="links"><a href="https://zhask.io/products/kaveo/" target="_blank" rel="noopener">See kaveo’s product page</a></p></div>
+      <div class="off"><h4>Offense</h4><ul><li>Follows attack paths up to eight steps, from the internet to databases and admin roles</li><li>Tests whether each permission step would really work, using AWS’s own policy simulator</li><li>Marks the weak points that many paths pass through</li></ul></div>
+      <div class="def"><h4>Defense</h4><ul><li>Designed the 44 AWS collectors and wrote the 93 AWS detectors, with no AI in the detection path</li><li>Built the evidence ledger, so each finding points to the API calls behind it</li><li>Made the AI cite its evidence; claims without a valid citation are dropped</li><li>Added fix and re-scan checks, plus a read-only MCP server for AI agents</li></ul></div>
     </div>
-    <figure><svg viewBox="0 0 420 350" role="img" aria-label="Kafka, RabbitMQ, Kong, Istio and MCP servers feed a redaction gate. Findings pass through and secrets stay inside.">
+    <details class="deep wrap"><summary>More about how kaveo works</summary><dl><div><dt>Deciding what to fix first</dt><dd>It ranks the points that many paths pass through, so one fix can close several paths at once.</dd></div><div><dt>Where the AI stops</dt><dd>AI is off by default. It can explain and prioritize findings, but it cannot create one.</dd></div><div><dt>What it connects to</dt><dd>Findings map to ten compliance frameworks. It imports GuardDuty, Inspector and Security Hub results, and exports CSV, JSON and OCSF.</dd></div></dl></details>
+  </article>
+
+  <article class="project">
+    <div class="tri">
+      <h3>Vectasec</h3>
+      <div class="mid"><p class="kind">Middleware security</p><p>Checks the systems that sit between services: message brokers, API gateways, service meshes and MCP servers. These carry a company’s most sensitive traffic and rarely get a security review.</p><figure><svg viewBox="0 0 420 350" role="img" aria-label="Kafka, RabbitMQ, Kong, Istio and MCP servers feed a redaction gate. Findings pass through and secrets stay inside.">
 <g class="ln"><path d="M116 50H216"/><path d="M116 112H216"/><path d="M116 174H216"/><path d="M116 236H216"/><path d="M116 298H216"/><path d="M244 174H318"/></g><g class="run"><path d="M116 50H216"/><path d="M116 112H216"/><path d="M116 174H216"/><path d="M116 236H216"/><path d="M116 298H216"/><path d="M244 174H318"/></g>
 <g class="dot"><rect x="6" y="29" width="110" height="42"/><rect x="6" y="91" width="110" height="42"/><rect x="6" y="153" width="110" height="42"/><rect x="6" y="215" width="110" height="42"/><rect x="6" y="277" width="110" height="42"/><rect x="318" y="134" width="96" height="80"/></g><rect class="hot" x="214" y="18" width="32" height="314"/>
-<g class="tx in"><text x="61" y="56" text-anchor="middle">Kafka</text><text x="61" y="118" text-anchor="middle">RabbitMQ</text><text x="61" y="180" text-anchor="middle">Kong</text><text x="61" y="242" text-anchor="middle">Istio</text><text x="61" y="304" text-anchor="middle">MCP</text><text x="366" y="180" text-anchor="middle">Findings</text></g><g class="tx"><text x="262" y="300">Secrets</text><text x="262" y="321">stay inside</text></g></svg></figure>
-    <ul class="did">
-      <li>Covers Kafka, RabbitMQ, Kong, Istio, Linkerd and MCP servers, among 39 read-only connectors</li>
-      <li>Never reads message contents, and never calls an MCP tool</li>
-      <li>Keeps credentials inside the customer’s network and redacts what leaves it</li>
-      <li>Runs 448 checks, mapped to PCI DSS, HIPAA, NIS2 and DORA</li>
-    </ul>
-    <details class="deep"><summary>More about how Vectasec works</summary><dl><div><dt>Seeing who has access</dt><dd>It lists service accounts, broker users and OAuth clients, with the permissions each one holds.</dd></div><div><dt>Being honest about gaps</dt><dd>A check it cannot complete is reported as not assessable, never as a pass.</dd></div><div><dt>Keeping secrets local</dt><dd>The collector only connects outward. Credentials and raw configuration stay inside the network.</dd></div><div><dt>Where it is today</dt><dd>The collector is an early release, and the Azure and GCP connectors are in preview.</dd></div></dl></details>
-  </div></article>
-
-  <article class="project p"><div class="wrap">
-    <h3>Aegis</h3>
-    <div>
-      <p class="kind">AI agent security</p>
-      <p class="desc">A gateway between AI agents and the tools they call. Each tool call is checked against policy, screened for prompt injection and leaked secrets, and written to a tamper-evident log.</p>
-      <p class="links"><a href="https://zhask.io/products/aegis/" target="_blank" rel="noopener">See Aegis’s product page</a></p>
+<g class="tx in"><text x="61" y="56" text-anchor="middle">Kafka</text><text x="61" y="118" text-anchor="middle">RabbitMQ</text><text x="61" y="180" text-anchor="middle">Kong</text><text x="61" y="242" text-anchor="middle">Istio</text><text x="61" y="304" text-anchor="middle">MCP</text><text x="366" y="180" text-anchor="middle">Findings</text></g><g class="tx"><text x="262" y="300">Secrets</text><text x="262" y="321">stay inside</text></g></svg></figure><p class="links"><a href="https://zhask.io/products/vectasec/" target="_blank" rel="noopener">See Vectasec’s product page</a></p></div>
+      <div class="off"><h4>Offense</h4><ul><li>Links weak settings into attack paths, with a real resource behind each step</li><li>Lists the service accounts, broker users and OAuth clients an attacker could abuse, and what each can do</li><li>Covers systems that often get missed: Kafka, RabbitMQ, Kong, Istio, Linkerd and MCP servers</li></ul></div>
+      <div class="def"><h4>Defense</h4><ul><li>Runs 448 checks through 39 read-only connectors</li><li>Never reads message contents, and never calls an MCP tool</li><li>Keeps credentials inside the customer’s network and redacts what leaves it</li><li>Maps findings to PCI DSS, HIPAA, NIS2 and DORA</li></ul></div>
     </div>
-    <figure><svg viewBox="0 0 420 330" role="img" aria-label="Three example tool calls from an AI agent reach a gate. One is allowed, one waits for a human, and one is blocked.">
+    <details class="deep wrap"><summary>More about how Vectasec works</summary><dl><div><dt>Being honest about gaps</dt><dd>A check it cannot complete is reported as not assessable, never as a pass.</dd></div><div><dt>How it stays inside</dt><dd>The collector only connects outward. Credentials and raw configuration never leave the network.</dd></div><div><dt>Where it is today</dt><dd>The collector is an early release, and the Azure and GCP connectors are in preview.</dd></div></dl></details>
+  </article>
+
+  <article class="project">
+    <div class="tri">
+      <h3>Aegis</h3>
+      <div class="mid"><p class="kind">AI agent security</p><p>A gateway between AI agents and the tools they call. Each tool call is checked against policy, screened for prompt injection and leaked secrets, and written to a tamper-evident log.</p><figure><svg viewBox="0 0 420 330" role="img" aria-label="Three example tool calls from an AI agent reach a gate. One is allowed, one waits for a human, and one is blocked.">
 <g class="ln"><path d="M20 82H400"/><path d="M20 180H200"/><path d="M20 278H200"/></g>
 <rect class="hot" x="200" y="24" width="34" height="284"/>
 <g class="mv"><circle class="go" cx="20" cy="82" r="13"/><circle class="wait" cx="20" cy="180" r="13"/><circle class="stop" cx="20" cy="278" r="13"/></g>
-<g class="tx"><text x="20" y="54">Read a file</text><text x="20" y="152">Delete records</text><text x="20" y="250">Send out a secret</text><text x="254" y="54">Allowed</text><text x="254" y="186">Asks a human</text><text x="254" y="284">Blocked</text></g></svg></figure>
-    <ul class="did">
-      <li>Allows, denies or holds each tool call for human approval, by role and tool</li>
-      <li>Stops a single tool, agent or whole tenant with a kill switch</li>
-      <li>Screens calls with 43 injection rules and redacts secrets and personal data in responses</li>
-      <li>Quarantines a tool if its description or schema changes unexpectedly</li>
-    </ul>
-    <details class="deep"><summary>More about how Aegis works</summary><dl><div><dt>Human approval</dt><dd>One approval lets through one identical call, then expires. Nobody can approve their own request.</dd></div><div><dt>Stopping an agent quickly</dt><dd>A kill switch reaches the other running copies of the gateway within two seconds by default.</dd></div><div><dt>Proving the log is intact</dt><dd>Each entry is chained to the one before it. A check reports the first broken entry.</dd></div><div><dt>Known limits</dt><dd>It covers tool calls only. Pattern matching lowers the risk of prompt injection but cannot remove it.</dd></div></dl></details>
-  </div></article>
+<g class="tx"><text x="20" y="54">Read a file</text><text x="20" y="152">Delete records</text><text x="20" y="250">Send out a secret</text><text x="254" y="54">Allowed</text><text x="254" y="186">Asks a human</text><text x="254" y="284">Blocked</text></g></svg></figure><p class="links"><a href="https://zhask.io/products/aegis/" target="_blank" rel="noopener">See Aegis’s product page</a></p></div>
+      <div class="off"><h4>Offense</h4><ul><li>Built around how agents get attacked: hidden instructions, leaked secrets and tampered tools</li><li>Screens each call with 43 prompt injection rules</li><li>Spots a tool whose description or schema has changed, and quarantines it</li></ul></div>
+      <div class="def"><h4>Defense</h4><ul><li>Allows, denies or holds each tool call for human approval, by role and tool</li><li>Stops a single tool, agent or whole tenant with a kill switch</li><li>Redacts secrets and personal data in responses</li><li>Writes every decision to a tamper-evident log</li></ul></div>
+    </div>
+    <details class="deep wrap"><summary>More about how Aegis works</summary><dl><div><dt>Human approval</dt><dd>One approval lets through one identical call, then expires. Nobody can approve their own request.</dd></div><div><dt>Stopping an agent quickly</dt><dd>A kill switch reaches the other running copies of the gateway within two seconds by default.</dd></div><div><dt>Known limits</dt><dd>It covers tool calls only. Pattern matching lowers the risk of prompt injection but cannot remove it.</dd></div></dl></details>
+  </article>
 
 </div>
 <div class="wrap">
@@ -200,21 +178,21 @@ count by client &gt; 10 in 1m</pre></div>
 <section id="experience"><div class="wrap">
   <h2>Experience</h2>
   <article class="job"><div><h3>Security Operations Center Analyst</h3><p class="where">Security Validation (SecVal MSSP)</p><p class="when">New Jersey<br>April 2026 to present</p></div>
-    <div><p class="lead">Defending hospitality networks, and testing whether the alarms work.</p><ul class="did">
+    <div><p class="lead">Defending hospitality networks, and testing whether the alarms work.</p><dl class="figs"><div><dt>client environments watched</dt><dd>70+</dd></div><div><dt>attack chains used to test detections</dt><dd>3</dd></div><div><dt>detection platforms run side by side</dt><dd>2</dd></div></dl><ul class="did">
       <li>Investigate and contain threats across client environments with Stellar Cyber Open XDR and CrowdStrike Falcon</li>
       <li>Run controlled credential-dumping, lateral-movement and persistence tests, then tune the rules that miss</li>
       <li>Reconstructed a credential-theft intrusion from endpoint and XDR telemetry, and fed the findings into detection work</li>
       <li>Support PCI DSS monitoring and give clients clear remediation steps</li></ul>
     <details class="deep"><summary>More from this role</summary><ul class="did"><li>Map indicators and attacker behavior to MITRE ATT&amp;CK during investigations</li><li>Assess client vulnerabilities and explain which to fix first</li><li>Tune SIEM rules to cut false positives and keep real alerts visible</li></ul></details></div></article>
   <article class="job"><div><h3>Cyber Security Analyst, Purple Team</h3><p class="where">Cerner Healthcare</p><p class="when">United States<br>June 2025 to March 2026</p></div>
-    <div><p class="lead">Cut mean time to detect by about 30% across health record systems.</p><ul class="did">
+    <div><p class="lead">Made threats in health record systems visible sooner.</p><dl class="figs"><div><dt>faster detection of threats</dt><dd>~30%</dd></div><div><dt>sprint from attack to hardened detection</dt><dd>1</dd></div><div><dt>log sources brought into one place</dt><dd>3</dd></div></dl><ul class="did">
       <li>Emulated attacker techniques and hardened the matching detections in the same sprint, under HIPAA</li>
       <li>Centralized logs from clinical apps, cloud platforms and identity systems</li>
       <li>Ran vulnerability management in Tenable.io, ranked by severity and clinical risk</li>
       <li>Tuned email security and data loss prevention to stop phishing and protect patient data</li></ul>
     <details class="deep"><summary>More from this role</summary><ul class="did"><li>Built automated detections for threats specific to healthcare</li><li>Improved response playbooks with clinical and IT teams, without disrupting patient care</li><li>Worked with Splunk, Sigma, CrowdStrike, Proofpoint and Forcepoint DLP</li></ul></details></div></article>
   <article class="job"><div><h3>Cyber Security Engineer</h3><p class="where">Capgemini</p><p class="when">India<br>June 2021 to July 2024</p></div>
-    <div><p class="lead">Tested banking platforms by proving impact, not forwarding scanner output.</p><dl class="figs"><div><dt>fewer high-risk exposures</dt><dd>18%</dd></div><div><dt>lower privilege-escalation risk</dt><dd>35%</dd></div><div><dt>fewer unauthorized access attempts</dt><dd>45%</dd></div><div><dt>faster forensic turnaround, roughly</dt><dd>75%</dd></div></dl><ul class="did">
+    <div><p class="lead">Tested banking platforms by proving impact, not forwarding scanner output.</p><dl class="figs"><div><dt>fewer high-risk exposures</dt><dd>18%</dd></div><div><dt>lower privilege-escalation risk</dt><dd>35%</dd></div><div><dt>fewer unauthorized access attempts</dt><dd>45%</dd></div><div><dt>faster forensic turnaround</dt><dd>~75%</dd></div></dl><ul class="did">
       <li>Tested networks, web apps and APIs with Burp Suite and Metasploit, confirming each finding by hand</li>
       <li>Demonstrated a path from a low-privilege AWS identity to admin in a controlled attack</li>
       <li>Attacked Palo Alto firewall policy to find where it leaked, then closed the gaps</li>
@@ -225,11 +203,10 @@ count by client &gt; 10 in 1m</pre></div>
 
 <section id="skills"><div class="wrap">
   <h2>What I can cover</h2>
-  <p class="intro">Skills and the tools I use for them, from finding a way in to shutting it down.</p>
-  <div class="lanes" role="group" aria-label="Filter skills"><button type="button" data-lane="" aria-pressed="true">All</button><button type="button" data-lane="r" aria-pressed="false">Attack</button><button type="button" data-lane="b" aria-pressed="false">Defend</button><button type="button" data-lane="p" aria-pressed="false">Both</button></div>
-  <div class="matrix"><div><h3>Find</h3><ul><li data-lane="r"><b>Network scanning</b><span>Nmap, Masscan</span><em>Attack</em></li><li data-lane="r"><b>Vulnerability discovery</b><span>Nessus, Tenable.io, OpenVAS</span><em>Attack</em></li><li data-lane="r"><b>Open source intelligence</b><span>Maltego, theHarvester</span><em>Attack</em></li></ul></div><div><h3>Get in</h3><ul><li data-lane="r"><b>Web and API testing</b><span>Burp Suite, OWASP Top 10 and API Top 10</span><em>Attack</em></li><li data-lane="r"><b>Active Directory attacks</b><span>BloodHound, Impacket, Responder</span><em>Attack</em></li><li data-lane="p"><b>Phishing simulation</b><span>GoPhish, Proofpoint</span><em>Both</em></li></ul></div><div><h3>Emulate</h3><ul><li data-lane="r"><b>Command and control</b><span>Cobalt Strike, Metasploit</span><em>Attack</em></li><li data-lane="p"><b>Technique tests</b><span>Atomic Red Team, MITRE ATT&amp;CK</span><em>Both</em></li><li data-lane="p"><b>Automated campaigns</b><span>Caldera</span><em>Both</em></li></ul></div><div><h3>Detect</h3><ul><li data-lane="b"><b>SIEM engineering</b><span>Splunk, ELK, QRadar, Sigma</span><em>Defend</em></li><li data-lane="b"><b>Endpoint detection</b><span>CrowdStrike Falcon</span><em>Defend</em></li><li data-lane="b"><b>Network detection</b><span>Stellar Cyber, Snort, Suricata</span><em>Defend</em></li></ul></div><div><h3>Respond</h3><ul><li data-lane="b"><b>Playbooks</b><span>NIST 800-61, Cortex XSOAR</span><em>Defend</em></li><li data-lane="b"><b>Forensics</b><span>EnCase, FTK, Volatility</span><em>Defend</em></li><li data-lane="b"><b>Containment</b><span>CrowdStrike Falcon</span><em>Defend</em></li></ul></div><div><h3>Cloud and AI</h3><ul><li data-lane="p"><b>AWS permissions</b><span>Pacu, Prowler, ScoutSuite</span><em>Both</em></li><li data-lane="p"><b>AI threat modeling</b><span>OWASP LLM Top 10, MITRE ATLAS</span><em>Both</em></li><li data-lane="p"><b>AI agent security</b><span>Model Context Protocol</span><em>Both</em></li></ul></div></div>
-  <p class="note">Also: Python, PowerShell, Bash, Okta, SailPoint, CyberArk, Forcepoint DLP and Palo Alto firewalls. Compliance work under HIPAA, PCI DSS, GDPR, SOC 2, NIST and CIS.</p>
-</div></section>
+  <p class="intro">Eighteen skills across both sides, with the tools I use for each.</p></div>
+  <div class="tri skills"><div class="off"><h3>Offense</h3><p>Find the way in</p><ul><li><b>Network scanning</b> Nmap, Masscan</li><li><b>Vulnerability discovery</b> Nessus, Tenable.io, OpenVAS</li><li><b>Open source intelligence</b> Maltego, theHarvester</li><li><b>Web and API testing</b> Burp Suite, OWASP Top 10, API Top 10</li><li><b>Active Directory attacks</b> BloodHound, Impacket, Responder</li><li><b>Command and control</b> Cobalt Strike, Metasploit</li></ul></div><div class="mid"><h3>Both</h3><p>Run it, then catch it</p><ul><li><b>Technique tests</b> Atomic Red Team, MITRE ATT&amp;CK</li><li><b>Automated campaigns</b> Caldera</li><li><b>Phishing simulation</b> GoPhish, Proofpoint</li><li><b>AWS permissions</b> Pacu, Prowler, ScoutSuite</li><li><b>AI threat modeling</b> OWASP LLM Top 10, MITRE ATLAS</li><li><b>AI agent security</b> Model Context Protocol</li></ul></div><div class="def"><h3>Defense</h3><p>Spot it and shut it down</p><ul><li><b>SIEM engineering</b> Splunk, ELK, QRadar, Sigma</li><li><b>Endpoint detection</b> CrowdStrike Falcon</li><li><b>Network detection</b> Stellar Cyber, Snort, Suricata</li><li><b>Playbooks</b> NIST 800-61, Cortex XSOAR</li><li><b>Forensics</b> EnCase, FTK, Volatility</li><li><b>Containment</b> CrowdStrike Falcon</li></ul></div></div>
+  <div class="wrap"><p class="note">Also: Python, PowerShell, Bash, Okta, SailPoint, CyberArk, Forcepoint DLP and Palo Alto firewalls. Compliance work under HIPAA, PCI DSS, GDPR, SOC 2, NIST and CIS.</p></div>
+</section>
 
 <section id="credentials"><div class="wrap">
   <h2>Credentials</h2>

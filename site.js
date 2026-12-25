@@ -51,13 +51,6 @@ list.addEventListener('keydown', e => {
 });
 select(0);
 
-// Skill filter
-const lanes = [...document.querySelectorAll('.lanes button')];
-lanes.forEach(b => b.onclick = () => {
-  lanes.forEach(x => x.setAttribute('aria-pressed', x === b));
-  document.querySelectorAll('.matrix li').forEach(li => li.classList.toggle('off', !!b.dataset.lane && li.dataset.lane !== b.dataset.lane));
-});
-
 // Copy email
 const copy = document.querySelector('#copy');
 copy.hidden = !navigator.clipboard;
