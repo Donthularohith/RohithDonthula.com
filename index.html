@@ -57,50 +57,6 @@
   </figure>
 </div></section>
 
-<section id="method"><div class="wrap">
-  <h2>Red and blue, in the same exercise</h2>
-  <p class="intro">Purple team work means running a real technique, checking whether anyone would have noticed, and closing the gap. Pick a technique to see both sides.</p>
-  <div class="tabs" aria-label="Techniques"></div>
-
-  <div class="ex" id="ex-lsass" data-name="Credential dumping"><i class="r"></i><i class="b"></i>
-    <div><h3>The attack</h3><p>Read credentials out of LSASS process memory on a test host, using an Atomic Red Team test.</p><pre>ATT&amp;CK T1003.001
-Tactic: credential access</pre></div>
-    <div><h3>The gap to close</h3><p>Antivirus and backup agents touch LSASS too. Baseline them by signed path, then rerun the test to prove the alert still fires.</p></div>
-    <div><h3>The detection</h3><p>Alert on unusual processes that open LSASS with memory-read rights.</p><pre>event: process_access
-target: lsass.exe
-access: 0x1010 or 0x1410
-not source: baselined agents</pre></div>
-  </div>
-  <div class="ex" id="ex-kerb" data-name="Kerberoasting"><i class="r"></i><i class="b"></i>
-    <div><h3>The attack</h3><p>As an ordinary domain user, request tickets for service accounts and test their passwords offline.</p><pre>ATT&amp;CK T1558.003
-Tactic: credential access</pre></div>
-    <div><h3>The gap to close</h3><p>Legacy services still ask for RC4 and bury the signal. Move them to AES, and any RC4 request left is worth a look.</p></div>
-    <div><h3>The detection</h3><p>Alert when one account requests many weakly encrypted service tickets at once.</p><pre>event_id: 4769
-encryption: 0x17 (RC4)
-not service: ends with $
-count by user &gt; 5 in 5m</pre></div>
-  </div>
-  <div class="ex" id="ex-iam" data-name="AWS privilege escalation"><i class="r"></i><i class="b"></i>
-    <div><h3>The attack</h3><p>Start from a low-privilege identity that can edit a policy attached to it, and publish a version that grants admin.</p><pre>ATT&amp;CK T1098.003
-Tactic: privilege escalation</pre></div>
-    <div><h3>The gap to close</h3><p>An alert arrives after the fact. Take the permission away or cap it with a permissions boundary, then retry the path.</p></div>
-    <div><h3>The detection</h3><p>Alert when a policy gets a new default version outside the deployment pipeline.</p><pre>source: cloudtrail
-event: CreatePolicyVersion
-setAsDefault: true
-not principal: deploy roles</pre></div>
-  </div>
-  <div class="ex" id="ex-sqli" data-name="SQL injection"><i class="r"></i><i class="b"></i>
-    <div><h3>The attack</h3><p>Test an API parameter by hand in Burp Suite and prove it is exploitable before giving it a severity.</p><pre>ATT&amp;CK T1190
-Tactic: initial access</pre></div>
-    <div><h3>The gap to close</h3><p>A filter only slows this down. Fix the query with bound parameters, and keep the test so the bug cannot quietly return.</p></div>
-    <div><h3>The detection</h3><p>Alert on a burst of server errors tied to SQL syntax from one client.</p><pre>source: web access log
-status: 500
-query: SQL metacharacters
-count by client &gt; 10 in 1m</pre></div>
-  </div>
-  <p class="note">Rules are simplified for reading. None come from an employer or client environment.</p>
-</div></section>
-
 <section id="projects"><div class="wrap">
   <h2>Projects</h2>
   <p class="intro">Three security products I have worked on, followed by research and coursework.</p>
@@ -160,6 +116,41 @@ count by client &gt; 10 in 1m</pre></div>
   </div>
 </div></section>
 
+<section id="method"><div class="wrap">
+  <h2>Red and blue, in the same exercise</h2>
+  <p class="intro">Purple team work means running a real technique, checking whether anyone would have noticed, and closing the gap. Here are three I have worked on, seen from both sides.</p>
+  <div class="tabs" aria-label="Techniques"></div>
+
+  <div class="ex" id="ex-lsass" data-name="Credential dumping"><i class="r"></i><i class="b"></i>
+    <div><h3>The attack</h3><p>Read credentials out of LSASS process memory on a test host, using an Atomic Red Team test.</p><pre>ATT&amp;CK T1003.001
+Tactic: credential access</pre><p class="mine">I run controlled tests like this at SecVal, then tune the rules that miss.</p></div>
+    <div><h3>The gap to close</h3><p>Antivirus and backup agents touch LSASS too. Baseline them by signed path, then rerun the test to prove the alert still fires.</p></div>
+    <div><h3>The detection</h3><p>Alert on unusual processes that open LSASS with memory-read rights.</p><pre>event: process_access
+target: lsass.exe
+access: 0x1010 or 0x1410
+not source: baselined agents</pre></div>
+  </div>
+  <div class="ex" id="ex-iam" data-name="AWS privilege escalation"><i class="r"></i><i class="b"></i>
+    <div><h3>The attack</h3><p>Start from a low-privilege identity that can edit a policy attached to it, and publish a version that grants admin.</p><pre>ATT&amp;CK T1098.003
+Tactic: privilege escalation</pre><p class="mine">I proved a path like this at Capgemini, and privilege-escalation risk fell 35%.</p></div>
+    <div><h3>The gap to close</h3><p>An alert arrives after the fact. Take the permission away or cap it with a permissions boundary, then retry the path.</p></div>
+    <div><h3>The detection</h3><p>Alert when a policy gets a new default version outside the deployment pipeline.</p><pre>source: cloudtrail
+event: CreatePolicyVersion
+setAsDefault: true
+not principal: deploy roles</pre></div>
+  </div>
+  <div class="ex" id="ex-sqli" data-name="SQL injection"><i class="r"></i><i class="b"></i>
+    <div><h3>The attack</h3><p>Test an API parameter by hand in Burp Suite and prove it is exploitable before giving it a severity.</p><pre>ATT&amp;CK T1190
+Tactic: initial access</pre><p class="mine">I found and fixed flaws like this in online banking platforms at Capgemini.</p></div>
+    <div><h3>The gap to close</h3><p>A filter only slows this down. Fix the query with bound parameters, and keep the test so the bug cannot quietly return.</p></div>
+    <div><h3>The detection</h3><p>Alert on a burst of server errors tied to SQL syntax from one client.</p><pre>source: web access log
+status: 500
+query: SQL metacharacters
+count by client &gt; 10 in 1m</pre></div>
+  </div>
+  <p class="note">Rules are simplified for reading. None come from an employer or client environment.</p>
+</div></section>
+
 <section id="experience"><div class="wrap">
   <h2>Experience</h2>
   <article class="job"><div><h3>Security Operations Center Analyst</h3><p class="where">Security Validation (SecVal MSSP)</p><p class="when">New Jersey<br>April 2026 to present</p></div>
@@ -211,6 +202,7 @@ count by client &gt; 10 in 1m</pre></div>
 </div></section>
 
 <div class="contact" id="contact"><div class="wrap">
+  <picture><source srcset="assets/contact.webp" type="image/webp"><img src="assets/contact.jpg" width="880" height="1100" loading="lazy" alt="Rohith Donthula looking at the camera, with the sea behind him"></picture>
   <div><h2>Need someone who works both sides?</h2>
     <a class="mail" href="mailto:donthula.rohith22@gmail.com">donthula.rohith22@gmail.com</a>
     <div class="actions"><button class="btn solid" id="copy" type="button" aria-live="polite" hidden>Copy email</button></div></div>

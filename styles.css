@@ -78,6 +78,7 @@ h1{font-weight:850;font-stretch:120%;font-size:clamp(2.7rem,6.9vw,5.9rem);line-h
 .ex>div:nth-of-type(1){grid-column:1}.ex>div:nth-of-type(2){grid-column:2;color:#fff}.ex>div:nth-of-type(3){grid-column:3}
 .ex h3{font-size:1.45rem;margin-bottom:12px}
 .ex pre{margin:18px 0 0;font:500 .84rem/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.ex .mine{margin-top:18px;font-weight:650}
 .note{color:var(--soft);font-size:.95rem;margin-top:18px}
 
 /* projects */
@@ -131,11 +132,13 @@ summary:hover b{text-decoration:underline;text-decoration-thickness:3px;text-dec
 
 /* contact */
 .contact{margin-top:var(--section);padding-block:clamp(64px,9vw,120px);background:var(--purple);color:#fff}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px clamp(32px,5vw,80px)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr) minmax(0,.85fr);gap:40px clamp(28px,4vw,56px);align-items:center}
+.contact img{width:100%;height:auto}
+.contact h2{font-size:clamp(2rem,3.6vw,2.9rem)}
 .contact a{color:#fff}
 .contact :focus-visible{outline-color:#fff}
 .contact ::selection{background:#fff;color:var(--purple)}
-.mail{display:inline-block;font-size:clamp(1.15rem,3vw,2rem);font-weight:650;margin-top:28px;overflow-wrap:anywhere}
+.mail{display:inline-block;font-size:clamp(1.15rem,2vw,1.6rem);font-weight:650;margin-top:28px;overflow-wrap:anywhere}
 .contact .btn{border-color:#fff;color:#fff}
 .contact .btn:hover,.contact .btn.solid{background:#fff;color:var(--purple)}
 .contact .btn.solid:hover{background:var(--print);border-color:var(--print);color:#fff}
@@ -152,6 +155,7 @@ footer{padding-block:28px;color:var(--soft);font-size:.95rem}
   .ex>div{grid-column:1!important;padding:30px 40px}
   .ex>div:nth-of-type(2){grid-row:2}.ex>div:nth-of-type(3){grid-row:3}
   .project,.job,.creds,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .contact img{max-width:300px}
   .kit{grid-template-columns:1fr}
   .flow{flex-direction:column;gap:3px}
   .flow li,.flow li:first-child{clip-path:none;margin:0;padding:12px 16px;min-height:0;border-left:6px solid var(--fill)}
