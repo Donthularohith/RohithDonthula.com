@@ -4,7 +4,7 @@ Personal site. Plain HTML, CSS and JavaScript with no build step: serve the repo
 
 - `index.html`: all content
 - `styles.css`: design. Red and blue are the two inks; purple is red multiplied by blue
-- `site.js`: light and dark mode, technique tabs, project diagrams, copy email, current-section marker
+- `site.js`: light and dark mode, attack simulation, hero and skills motion, copy email, current-section marker
 - `assets/`: portrait, share image and the self-hosted Archivo font
 
 To preview: `python3 -m http.server`, then open http://localhost:8000
