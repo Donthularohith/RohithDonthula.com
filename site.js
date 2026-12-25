@@ -13,7 +13,7 @@ function flip() {
   paint();
 }
 toggle.onclick = () => {
-  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return flip();
+  if (!document.startViewTransition || calm) return flip();
   const b = toggle.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
   const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
   document.startViewTransition(flip).ready.then(() => root.animate(
@@ -30,7 +30,8 @@ paint();
 // Attack simulation: each technique plays attack, alert, fix. Without JavaScript all three are shown in full.
 const list = document.querySelector('.tabs');
 const panels = [...document.querySelectorAll('.ex')];
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const asked = matchMedia('(prefers-reduced-motion:reduce)').matches, off = root.classList.contains('still');
+const calm = asked || off;
 const ICONS = [
   '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 9-9M16 7l3 3"/></svg>',
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h5v-5h5v-5h5V6M14 6l4-4 4 4"/></svg>',
@@ -82,11 +83,25 @@ if (!calm) {
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { play(panels.find(p => !p.hidden)); o.disconnect(); } }, { threshold: .4 }).observe(panels[0]);
 }
 
+// Red, blue and purple squares fly out of a button
+function burst(el) {
+  if (calm) return;
+  const b = el.getBoundingClientRect();
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('i'), a = Math.random() * 6.3, d = 90 + Math.random() * 190;
+    s.className = 'bit';
+    s.style.cssText = `left:${b.left + b.width / 2}px;top:${b.top + b.height / 2}px;background:var(--${['red', 'blue', 'paper'][i % 3]})`;
+    document.body.append(s);
+    s.animate([{ transform: 'none' }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 60}px) rotate(${d * 2}deg)`, opacity: 1, offset: .6 }, { transform: `translate(${Math.cos(a) * d * 1.15}px,${Math.sin(a) * d + 90}px) rotate(${d * 3}deg) scale(.2)`, opacity: 0 }],
+      { duration: 1100, easing: 'cubic-bezier(.15,.8,.4,1)' }).onfinish = () => s.remove();
+  }
+}
+
 // Copy email
 const copy = document.querySelector('#copy');
 copy.hidden = !navigator.clipboard;
 copy.onclick = async () => {
-  try { await navigator.clipboard.writeText('donthula.rohith22@gmail.com'); copy.textContent = 'Email copied'; }
+  try { await navigator.clipboard.writeText('donthula.rohith22@gmail.com'); copy.textContent = 'Email copied'; burst(copy); }
   catch { copy.textContent = 'Select the address to copy it'; }
   setTimeout(() => { copy.textContent = 'Copy email'; }, 2500);
 };
@@ -173,12 +188,46 @@ zoom.onclick = e => { if (e.target === zoom) zoom.close(); };
 
 if (!calm) {
   // Lists and cards arrive one after another the first time they are seen
-  const arrive = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); arrive.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.tri .off li,.tri .def li,.tri .mid>*,.steps li,.tiles li,.now article,.earlier details,.creds li,.about p,.motto span').forEach(el => {
+  const arrive = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); arrive.unobserve(e.target); setTimeout(() => e.target.classList.remove('rise', 'in'), 1500); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.tri .off li,.tri .def li,.tri .mid>*,.steps li,.tiles li,.now article,.earlier details,.creds li,.about p').forEach(el => {
     el.classList.add('rise');
     el.style.setProperty('--i', [...el.parentElement.children].indexOf(el) % 6);
     arrive.observe(el);
   });
+
+  // Headings: words swing up from behind a line. The name does the same, letter by letter
+  const lift = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('up'); lift.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('h2').forEach(el => {
+    el.innerHTML = el.textContent.split(' ').map((w, i) => `<span class="wd"><span style="--n:${i}">${w}</span></span>`).join(' ');
+    lift.observe(el);
+  });
+  const h1 = document.querySelector('h1');
+  let n = 0;
+  h1.setAttribute('aria-label', h1.textContent);
+  const spell = s => [...s].map(l => l === ' ' ? ' ' : `<span class="ch" aria-hidden="true" style="--n:${n++}">${l}</span>`).join('');
+  h1.innerHTML = spell('Rohith') + ' <span>' + spell('Donthula') + '</span>';
+  document.querySelectorAll('.motto span').forEach(s => { s.innerHTML = `<em>${s.textContent}</em>`; });
+
+  // Small drawings run only while they are on screen
+  const alive = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
+  document.querySelectorAll('.now article').forEach(a => alive.observe(a));
+
+  // Certification tiles lean towards the pointer, and the contact photo's inks shift with it
+  if (matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.tiles li').forEach(t => {
+      t.addEventListener('pointermove', e => {
+        const b = t.getBoundingClientRect();
+        t.style.transform = `perspective(700px) rotateY(${((e.clientX - b.left) / b.width - .5) * 18}deg) rotateX(${(.5 - (e.clientY - b.top) / b.height) * 18}deg) scale(1.03)`;
+      });
+      t.addEventListener('pointerleave', () => { t.style.transform = ''; });
+    });
+    const contact = document.querySelector('.contact');
+    contact.addEventListener('pointermove', e => {
+      const b = contact.getBoundingClientRect();
+      contact.style.setProperty('--mx', ((e.clientX - b.left) / b.width * 2 - 1).toFixed(2));
+      contact.style.setProperty('--my', ((e.clientY - b.top) / b.height * 2 - 1).toFixed(2));
+    });
+  }
 
   // Numbers count up when their job comes into view
   const count = job => job.querySelectorAll('dd').forEach(d => {
@@ -196,7 +245,7 @@ if (!calm) {
   const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !reel.classList.contains('on')) count(e.target); }), { threshold: .3 });
   jobs.forEach(x => seen.observe(x));
 
-  const flows = [...document.querySelectorAll('.flow')], bar = document.querySelector('.top');
+  const flows = [...document.querySelectorAll('.flow')], titles = [...document.querySelectorAll('.project h3')], mottos = [...document.querySelectorAll('.motto em')], bar = document.querySelector('.top');
   const size = () => { reel.classList.toggle('on', innerWidth >= 1000 && innerHeight >= 700); move(); };
   const move = () => {
     bar.style.setProperty('--read', (scrollY / (document.documentElement.scrollHeight - innerHeight)).toFixed(4));
@@ -204,6 +253,10 @@ if (!calm) {
       const b = f.getBoundingClientRect();
       if (b.top < innerHeight && b.bottom > 0) f.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight - b.top) / (innerHeight * .75))).toFixed(3));
     });
+    // Project names widen, and the motto slides in from both sides, as they rise up the screen
+    const rise = (el, span) => Math.min(1, Math.max(0, (innerHeight - el.getBoundingClientRect().top) / (innerHeight * span)));
+    titles.forEach(t => t.style.setProperty('--w', (62 + rise(t.parentElement, .6) * 63).toFixed(1)));
+    mottos.forEach((m, i) => m.style.setProperty('--x', ((1 - rise(m.parentElement, .7)) * (i ? 45 : -45)).toFixed(2) + 'vw'));
     if (!reel.classList.contains('on')) return;
     const top = reel.getBoundingClientRect().top, t = Math.max(0, -top) / innerHeight;
     let at = 0;
@@ -220,3 +273,12 @@ if (!calm) {
   addEventListener('resize', size);
   size();
 }
+
+// Footer switch for all motion
+const motion = document.querySelector('#motion');
+motion.hidden = asked;
+motion.textContent = off ? 'Turn animations on' : 'Turn animations off';
+motion.onclick = () => {
+  try { localStorage.setItem('motion', off ? 'on' : 'off'); } catch {}
+  location.reload();
+};
